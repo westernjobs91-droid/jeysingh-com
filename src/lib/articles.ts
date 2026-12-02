@@ -68,6 +68,13 @@ export const articles: ArticleMeta[] = [
       "Why git push says Permission to OWNER/REPO.git denied to USER with a 403, how to check which account Git used, and how to switch to the right one.",
     topic: "Git", book: "git", published: "2026-11-24", updated: "2026-11-24", minutes: 6,
   },
+  {
+    slug: "git-head-detached",
+    title: "Fix \"HEAD detached at\": get back to a branch",
+    description:
+      "HEAD detached at abc1234? You are on a commit, not a branch. Get back with git switch main, and keep any commits you made with git switch -c.",
+    topic: "Git", book: "git", published: "2026-12-01", updated: "2026-12-01", minutes: 6,
+  },
 ];
 
 export const findArticle = (slug: string) => articles.find(a => a.slug === slug)!;
