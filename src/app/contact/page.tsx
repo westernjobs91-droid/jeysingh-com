@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Email Jey Singh or connect on LinkedIn about cloud roles, the AZ-104 Field Guide, the Git / GitHub Study Guide or a project.",
+  description: "Email Jey Singh or connect on LinkedIn about the AZ-104 Field Guide, the Git / GitHub Study Guide, a free guide or a project.",
   alternates: { canonical: "/contact" },
 };
 
@@ -13,8 +13,8 @@ export default function Contact() {
       <div className="page-head">
         <h1>Contact</h1>
         <p className="lede">
-          Hiring for a cloud role, have a question about a book, or found a mistake
-          in one? I read every message.
+          Have a question about a book or a guide, found a mistake in one, or want
+          to talk about a project? I read every message.
         </p>
       </div>
       <div className="grid-3">

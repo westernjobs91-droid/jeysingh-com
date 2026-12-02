@@ -40,7 +40,7 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div>
-            <span className="status"><i aria-hidden="true" />Open to cloud roles from December 2026</span>
+            <span className="status"><i aria-hidden="true" />A new free Git or Azure guide every week</span>
             <h1>I build on Azure and write the guide I wanted when I started.</h1>
             <p className="lede">
               I&apos;m Jey Singh: electrical engineer, technical recruiter and cloud builder.
