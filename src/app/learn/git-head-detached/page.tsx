@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Article, { articleMetadata } from "@/components/Article";
+import ErrorGuides from "@/components/ErrorGuides";
 import Cmd from "@/components/Cmd";
 import Explain from "@/components/Explain";
 
@@ -217,6 +218,7 @@ export default function Page() {
         That is the habit worth building: look at old code with <code>--detach</code>, and if you
         start changing things, run <code>git switch -c</code> before your first commit.
       </p>
+      <ErrorGuides current={slug} />
       <p className="note">
         Every message on this page was copied from Git 2.43.0 in a test repository on 1 December 2026.
       </p>

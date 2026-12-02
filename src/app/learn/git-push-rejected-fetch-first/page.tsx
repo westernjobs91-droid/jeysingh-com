@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Article, { articleMetadata } from "@/components/Article";
+import ErrorGuides from "@/components/ErrorGuides";
 import Cmd from "@/components/Cmd";
 
 const slug = "git-push-rejected-fetch-first";
@@ -103,6 +104,7 @@ export default function Page() {
       <p>
         New to the undo side of Git? Read <Link href="/learn/git-reset-vs-revert-vs-restore">git reset vs revert vs restore</Link>.
       </p>
+      <ErrorGuides current={slug} />
     </Article>
   );
 }

@@ -17,7 +17,7 @@ export const articles: ArticleMeta[] = [
     title: "Fix \"! [rejected] main -> main (fetch first)\"",
     description:
       "git push rejected? GitHub has commits you don't. See what changed, run git pull or git pull --rebase, then push. Keeps your work. Same fix for non-fast-forward.",
-    topic: "Git", book: "git", published: "2026-11-16", updated: "2026-11-27", minutes: 5,
+    topic: "Git", book: "git", published: "2026-11-16", updated: "2026-12-02", minutes: 5,
   },
   {
     slug: "git-reset-vs-revert-vs-restore",
@@ -59,14 +59,14 @@ export const articles: ArticleMeta[] = [
     title: "Fix \"git@github.com: Permission denied (publickey)\"",
     description:
       "git clone or git push fails with Permission denied (publickey)? Four safe checks find the cause, then add your SSH key to GitHub or switch to HTTPS.",
-    topic: "Git", book: "git", published: "2026-11-17", updated: "2026-11-27", minutes: 6,
+    topic: "Git", book: "git", published: "2026-11-17", updated: "2026-12-02", minutes: 6,
   },
   {
     slug: "git-permission-denied-403",
     title: "Fix \"Permission to OWNER/REPO.git denied\" (403) on GitHub",
     description:
       "Why git push says Permission to OWNER/REPO.git denied to USER with a 403, how to check which account Git used, and how to switch to the right one.",
-    topic: "Git", book: "git", published: "2026-11-24", updated: "2026-11-24", minutes: 6,
+    topic: "Git", book: "git", published: "2026-11-24", updated: "2026-12-02", minutes: 6,
   },
   {
     slug: "git-head-detached",

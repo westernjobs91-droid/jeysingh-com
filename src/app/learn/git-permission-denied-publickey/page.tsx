@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Article, { articleMetadata } from "@/components/Article";
+import ErrorGuides from "@/components/ErrorGuides";
 import Cmd from "@/components/Cmd";
 
 const slug = "git-permission-denied-publickey";
@@ -125,6 +126,7 @@ export default function Page() {
         Studying for the GitHub Foundations exam? See the{" "}
         <Link href="/learn/gh-900-study-plan">GH-900 study plan</Link>.
       </p>
+      <ErrorGuides current={slug} />
       <p className="note">
         GitHub steps and messages checked on docs.github.com on 17 November 2026. The Git
         and <code>ssh-add</code> output above was reproduced in a test repo.

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Article, { articleMetadata } from "@/components/Article";
+import ErrorGuides from "@/components/ErrorGuides";
 import Cmd from "@/components/Cmd";
 
 const slug = "git-permission-denied-403";
@@ -122,6 +123,7 @@ export default function Page() {
         push gets through but is <code>rejected (fetch first)</code>, read{" "}
         <Link href="/learn/git-push-rejected-fetch-first">Fix &ldquo;git push rejected (fetch first)&rdquo;</Link>.
       </p>
+      <ErrorGuides current={slug} />
       <p className="note">
         GitHub steps checked on docs.github.com on 24 November 2026. The Git and <code>gh</code> output
         above was reproduced in a test repo with Git 2.43 and gh 2.89.
