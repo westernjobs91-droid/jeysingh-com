@@ -24,7 +24,7 @@ export const articles: ArticleMeta[] = [
     title: "git revert vs reset vs restore: which one to use",
     description:
       "git restore undoes file changes, git reset moves local commits back, git revert safely undoes a pushed commit. Real commands, one table, and the reflog rescue.",
-    topic: "Git", book: "git", published: "2026-11-16", updated: "2026-11-27", minutes: 7,
+    topic: "Git", book: "git", published: "2026-11-16", updated: "2026-12-02", minutes: 8,
   },
   {
     slug: "gh-900-study-plan",

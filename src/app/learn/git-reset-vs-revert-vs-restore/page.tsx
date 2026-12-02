@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Article, { articleMetadata } from "@/components/Article";
 import Cmd from "@/components/Cmd";
+import Explain from "@/components/Explain";
 
 const slug = "git-reset-vs-revert-vs-restore";
 export const metadata = articleMetadata(slug);
@@ -105,6 +106,59 @@ export default function Page() {
         ["git reset HEAD cart.js", "same as git restore --staged cart.js"],
       ]} />
 
+      <h2>How to undo git restore</h2>
+      <p>
+        There is no <code>git unrestore</code>. What you can get back depends on which
+        restore you ran, and on one question: did you ever <code>git add</code> those changes?
+      </p>
+      <div className="tbl"><table>
+        <thead><tr><th>You ran</th><th>Can you get it back?</th></tr></thead>
+        <tbody>
+          <tr><td><code>git restore --staged cart.js</code></td><td>Nothing was lost. Your edits are still in the file. Run <code>git add cart.js</code> to stage it again.</td></tr>
+          <tr><td><code>git restore cart.js</code> on edits you never staged</td><td>Not from Git. Git never saved them. Try your editor&apos;s undo, or its local history (in VS Code: the Timeline view).</td></tr>
+          <tr><td>A restore (or <code>reset --hard</code>) that threw away changes you had staged</td><td>Usually yes. <code>git add</code> saved a copy inside Git. Find it with <code>git fsck</code>, below.</td></tr>
+        </tbody>
+      </table></div>
+      <p>
+        Example: you staged a change to <code>cart.js</code>, then threw it away with{" "}
+        <code>git restore --source=HEAD --staged --worktree cart.js</code>. Ask Git for saved
+        content that nothing points to any more:
+      </p>
+      <Explain
+        lines={[
+          "git fsck --lost-found",
+          "dangling blob 2603611791496885552e64e8fb401dd13728a40b",
+        ]}
+        parts={[
+          { code: "git", kind: "tool", says: "The tool." },
+          { code: "fsck", kind: "act", says: "Short for file system check. Git checks its own storage and lists anything broken or left over. It does not change your files." },
+          { code: "--lost-found", kind: "flag", says: "Also copy every left-over piece into a folder, .git/lost-found, so you can open them like normal files." },
+          { code: "dangling blob 2603611…", kind: "other", says: "The output. A blob is Git's word for the saved contents of one file. Dangling means no commit and no staging area points to it any more. That is your thrown-away version. The long string is its ID (hash)." },
+        ]}
+        say="Git, check your storage and put any file contents nothing points to into a lost-and-found folder."
+      />
+      <p>Look inside it to make sure it is the one you want:</p>
+      <Explain
+        lines={[
+          "git show 2603611",
+          "total = 0",
+          "tax = 0.13",
+        ]}
+        parts={[
+          { code: "git", kind: "tool", says: "The tool." },
+          { code: "show", kind: "act", says: "Print an object Git has saved. Read only." },
+          { code: "2603611", kind: "val", says: "Which object: the first 7 characters of the blob ID from git fsck are enough." },
+          { code: "total = 0 …", kind: "other", says: "The output: the file contents you thought were gone." },
+        ]}
+        say="Git, print the saved file contents with the ID starting 2603611."
+      />
+      <p>
+        If it is right, copy it back over the file with{" "}
+        <code>git show 2603611 &gt; cart.js</code>. The <code>&gt;</code> sends the output into{" "}
+        <code>cart.js</code> instead of the screen, replacing what is in it. The same copy also
+        sits in <code>.git/lost-found/other/</code>, named by its ID.
+      </p>
+
       <h2>&ldquo;I think I lost it&rdquo;: git reflog</h2>
       <p>Git keeps a diary of everywhere your HEAD has been. A hard reset is usually not the end:</p>
       <Cmd lines={[
@@ -118,7 +172,8 @@ export default function Page() {
         By default, reflog entries last about 90 days, but only about 30 for commits no
         branch points to any more, which is the usual case right after a reset. The
         reflog only lives on your computer. And it cannot bring back edits you never
-        committed: those are gone after <code>restore</code> or <code>reset --hard</code>. Commit often.
+        committed. Staged ones can usually be found with <code>git fsck</code> (see above); edits
+        you never staged are gone after <code>restore</code> or <code>reset --hard</code>. Commit often.
       </p>
 
       <h2>Which one do I need?</h2>
