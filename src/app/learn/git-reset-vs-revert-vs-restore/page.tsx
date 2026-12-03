@@ -23,11 +23,34 @@ export default function Page() {
       </table></div>
 
       <h2>git restore: undo changes to files</h2>
-      <Cmd lines={[
-        ["git restore cart.js", "throw away unstaged edits (gone for good)"],
-        ["git restore --staged cart.js", "unstage the file, keep your edits"],
-        ["git restore --source=HEAD~2 cart.js", "get the file as it was 2 commits ago"],
-      ]} />
+      <Explain
+        lines={["git restore cart.js"]}
+        parts={[
+          { code: "git", kind: "tool", says: "The Git program." },
+          { code: "restore", kind: "act", says: "Put a file back. With nothing else, it makes the file match the staging area, throwing away edits you have not staged. Usually gone for good." },
+          { code: "cart.js", kind: "val", says: "Which file. Prints nothing when it works." },
+        ]}
+        say="Git, throw away my unstaged edits to cart.js."
+      />
+      <Explain
+        lines={["git restore --staged cart.js"]}
+        parts={[
+          { code: "git restore", kind: "act", says: "Put something back." },
+          { code: "--staged", kind: "flag", says: "Only the staging area: take the file out of the next commit. Your edits stay in the file, so nothing is lost." },
+          { code: "cart.js", kind: "val", says: "Which file." },
+        ]}
+        say="Git, unstage cart.js but keep my edits."
+      />
+      <Explain
+        lines={["git restore --source=HEAD~2 cart.js"]}
+        parts={[
+          { code: "git restore", kind: "act", says: "Put a file back." },
+          { code: "--source=", kind: "flag", says: "Take the file from this commit instead of the staging area." },
+          { code: "HEAD~2", kind: "val", says: "Two commits before the one you are on. HEAD means where you are now, ~1 is one commit back, ~2 is two." },
+          { code: "cart.js", kind: "val", says: "Which file. Only this file changes; your commits do not." },
+        ]}
+        say="Git, give me cart.js as it was two commits ago."
+      />
       <p>
         You will also see older forms of the same thing: <code>git checkout -- file</code> and
         <code> git reset HEAD file</code>. They still work. <code>restore</code> is the clearer name.
@@ -38,12 +61,43 @@ export default function Page() {
         Reset moves your branch to an earlier commit. The mode decides what happens to
         the changes from the commits you step back over:
       </p>
-      <Cmd lines={[
-        ["git reset --soft HEAD~1", "undo last commit, changes stay staged"],
-        ["git reset HEAD~1", "--mixed (the default): changes stay, unstaged"],
-        ["git reset --hard HEAD~1", "undo the commit AND delete the changes"],
-        ["git reset --hard origin/main", "make my branch match GitHub exactly"],
-      ]} />
+      <Explain
+        lines={["git reset --soft HEAD~1"]}
+        parts={[
+          { code: "git", kind: "tool", says: "The Git program." },
+          { code: "reset", kind: "act", says: "Move your branch back to an earlier commit." },
+          { code: "--soft", kind: "flag", says: "Keep the changes from the undone commit, already staged, ready to commit again. Prints nothing." },
+          { code: "HEAD~1", kind: "val", says: "Where to move to: one commit before where you are now. So this undoes your last commit." },
+        ]}
+        say="Git, undo my last commit but keep its changes staged."
+      />
+      <Explain
+        lines={["git reset HEAD~1", "Unstaged changes after reset:", "M\tcart.js"]}
+        parts={[
+          { code: "git reset", kind: "act", says: "Move your branch back." },
+          { code: "HEAD~1", kind: "val", says: "One commit back. With no mode named, Git uses --mixed: the changes stay in your files, but unstaged." },
+          { code: "M  cart.js", kind: "other", says: "The output: cart.js still has the changes (M means modified), not staged yet." },
+        ]}
+        say="Git, undo my last commit and leave its changes in my files, unstaged."
+      />
+      <Explain
+        lines={["git reset --hard HEAD~1", "HEAD is now at 4ab5a62 feat: add tax"]}
+        parts={[
+          { code: "git reset", kind: "act", says: "Move your branch back." },
+          { code: "--hard", kind: "flag", says: "Also make your files and staging area match that commit. The undone commit's changes AND any uncommitted edits are deleted from your files." },
+          { code: "HEAD~1", kind: "val", says: "One commit back." },
+          { code: "HEAD is now at…", kind: "other", says: "The output: the commit you are on now." },
+        ]}
+        say="Git, undo my last commit and throw its changes away."
+      />
+      <Explain
+        lines={["git reset --hard origin/main"]}
+        parts={[
+          { code: "git reset --hard", kind: "act", says: "Move your branch and make your files match, deleting uncommitted work." },
+          { code: "origin/main", kind: "val", says: "Where to move to: your copy of GitHub's main, from your last fetch. Run git fetch first so it is up to date." },
+        ]}
+        say="Git, make my branch exactly match GitHub's main, and throw away my local changes."
+      />
       <div className="tbl"><table>
         <thead><tr><th>Mode</th><th>Commit</th><th>Staging area</th><th>Your files</th><th>Use when</th></tr></thead>
         <tbody>
@@ -61,11 +115,30 @@ export default function Page() {
       </div>
 
       <h2>git revert: undo a pushed commit safely</h2>
-      <Cmd lines={[
-        ["git revert 3f9c2a1", "new commit that reverses 3f9c2a1"],
-        ["git revert -m 1 8e7d6c5", "reverting a merge commit: keep parent 1"],
-        ["git push", "share the fix like any other commit"],
-      ]} />
+      <Explain
+        lines={[
+          "git revert f999f29",
+          '[main 13f4919] Revert "feat: add cart total"',
+          " 1 file changed, 1 deletion(-)",
+        ]}
+        parts={[
+          { code: "git", kind: "tool", says: "The Git program." },
+          { code: "revert", kind: "act", says: "Make a new commit that does the opposite of an old one. Git opens your editor with the message Revert \"…\": save and close it to accept." },
+          { code: "f999f29", kind: "val", says: "Which commit to cancel: its ID from git log --oneline." },
+          { code: "[main 13f4919] Revert…", kind: "other", says: "The output: the new commit's ID. The old commit is still in the history." },
+        ]}
+        say="Git, add a commit that cancels commit f999f29."
+      />
+      <p>Then <code>git push</code> shares the fix like any other commit.</p>
+      <Explain
+        lines={["git revert -m 1 8e7d6c5"]}
+        parts={[
+          { code: "git revert", kind: "act", says: "Cancel a commit with a new one." },
+          { code: "-m 1", kind: "flag", says: "Short for --mainline. A merge commit has two parents (the two branches it joined), so Git needs to know which side to keep. 1 is the branch you merged into, usually main." },
+          { code: "8e7d6c5", kind: "val", says: "The merge commit to cancel." },
+        ]}
+        say="Git, cancel this merge and keep main's side."
+      />
       <p>
         The bad commit stays in history, and a new commit cancels it. Nobody&apos;s copy breaks,
         which is why teams use revert to roll back a bad change on a live system. On
@@ -101,10 +174,24 @@ export default function Page() {
         Check with <code>git --version</code>, then update Git. Until then, the older commands do
         the same job:
       </p>
-      <Cmd lines={[
-        ["git checkout -- cart.js", "same as git restore cart.js"],
-        ["git reset HEAD cart.js", "same as git restore --staged cart.js"],
-      ]} />
+      <Explain
+        lines={["git checkout -- cart.js"]}
+        parts={[
+          { code: "git checkout", kind: "act", says: "The older all-in-one command. With a file name, it puts the file back, like git restore cart.js." },
+          { code: "--", kind: "other", says: "Means: what follows is a file name, not a branch name." },
+          { code: "cart.js", kind: "val", says: "Which file. Unstaged edits are thrown away." },
+        ]}
+        say="Git (old style), throw away my unstaged edits to cart.js."
+      />
+      <Explain
+        lines={["git reset HEAD cart.js"]}
+        parts={[
+          { code: "git reset", kind: "act", says: "With a file name, reset only unstages that file. Your edits stay. Same as git restore --staged cart.js." },
+          { code: "HEAD", kind: "val", says: "Make the staged copy match the commit you are on." },
+          { code: "cart.js", kind: "val", says: "Which file." },
+        ]}
+        say="Git (old style), unstage cart.js."
+      />
 
       <h2>How to undo git restore</h2>
       <p>
@@ -161,13 +248,28 @@ export default function Page() {
 
       <h2>&ldquo;I think I lost it&rdquo;: git reflog</h2>
       <p>Git keeps a diary of everywhere your HEAD has been. A hard reset is usually not the end:</p>
-      <Cmd lines={[
-        ["git reset --hard HEAD~3", "oh no"],
-        ["git reflog", "find the commit you were on"],
-        "b71e004 HEAD@{0}: reset: moving to HEAD~3",
-        "3f9c2a1 HEAD@{1}: commit: feat: add cart total",
-        ["git reset --hard 3f9c2a1", "back. Or: git branch rescue 3f9c2a1"],
-      ]} />
+      <Explain
+        lines={[
+          "git reflog -2",
+          "4ab5a62 HEAD@{0}: reset: moving to HEAD~1",
+          "f999f29 HEAD@{1}: commit: feat: add cart total",
+        ]}
+        parts={[
+          { code: "git", kind: "tool", says: "The Git program." },
+          { code: "reflog", kind: "act", says: "Short for reference log: every place HEAD has been, newest first. Read only, and kept only on your computer." },
+          { code: "-2", kind: "flag", says: "Show only the last 2 entries." },
+          { code: "HEAD@{1}: commit: …", kind: "other", says: "The line just before the reset: the commit you were on. Its ID is f999f29." },
+        ]}
+        say="Git, where was I before that reset?"
+      />
+      <Explain
+        lines={["git reset --hard f999f29", "HEAD is now at f999f29 feat: add cart total"]}
+        parts={[
+          { code: "git reset --hard", kind: "act", says: "Move your branch, and your files, to a commit." },
+          { code: "f999f29", kind: "val", says: "The commit ID from the reflog. Your branch is back where it was. (Or keep it on a new branch instead: git branch rescue f999f29.)" },
+        ]}
+        say="Git, take my branch back to commit f999f29."
+      />
       <p>
         By default, reflog entries last about 90 days, but only about 30 for commits no
         branch points to any more, which is the usual case right after a reset. The
@@ -200,6 +302,10 @@ export default function Page() {
       </p>
       <p>
         Push failing after you fixed things? See <Link href="/learn/git-push-rejected-fetch-first">git push rejected (fetch first)</Link>.
+      </p>
+      <p className="note">
+        Every command output on this page was reproduced with Git 2.43.0 in a test repository on
+        2 December 2026. Your commit IDs will be different.
       </p>
     </Article>
   );

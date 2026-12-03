@@ -44,15 +44,15 @@ export const articles: ArticleMeta[] = [
     slug: "git-push-rejected-fetch-first",
     title: "Fix \"! [rejected] main -> main (fetch first)\"",
     description:
-      "git push rejected? GitHub has commits you don't. See what changed, run git pull or git pull --rebase, then push. Keeps your work. Same fix for non-fast-forward.",
-    topic: "Git", book: "git", published: "2026-11-16", updated: "2026-12-02", minutes: 5,
+      "git push rejected? GitHub has commits you don't. See what changed, run git pull --rebase, then push. Why plain git pull now fails, and the conflict fix.",
+    topic: "Git", book: "git", published: "2026-11-16", updated: "2026-12-02", minutes: 7,
   },
   {
     slug: "git-reset-vs-revert-vs-restore",
     title: "git revert vs reset vs restore: which one to use",
     description:
       "git restore undoes file changes, git reset moves local commits back, git revert safely undoes a pushed commit. Real commands, one table, and the reflog rescue.",
-    topic: "Git", book: "git", published: "2026-11-16", updated: "2026-12-02", minutes: 8,
+    topic: "Git", book: "git", published: "2026-11-16", updated: "2026-12-02", minutes: 10,
   },
   {
     slug: "gh-900-study-plan",
@@ -87,14 +87,14 @@ export const articles: ArticleMeta[] = [
     title: "Fix \"git@github.com: Permission denied (publickey)\"",
     description:
       "git clone or git push fails with Permission denied (publickey)? Four safe checks find the cause, then add your SSH key to GitHub or switch to HTTPS.",
-    topic: "Git", book: "git", published: "2026-11-17", updated: "2026-12-02", minutes: 6,
+    topic: "Git", book: "git", published: "2026-11-17", updated: "2026-12-02", minutes: 8,
   },
   {
     slug: "git-permission-denied-403",
     title: "Fix \"Permission to OWNER/REPO.git denied\" (403) on GitHub",
     description:
       "Why git push says Permission to OWNER/REPO.git denied to USER with a 403, how to check which account Git used, and how to switch to the right one.",
-    topic: "Git", book: "git", published: "2026-11-24", updated: "2026-12-02", minutes: 6,
+    topic: "Git", book: "git", published: "2026-11-24", updated: "2026-12-02", minutes: 7,
   },
   {
     slug: "git-head-detached",

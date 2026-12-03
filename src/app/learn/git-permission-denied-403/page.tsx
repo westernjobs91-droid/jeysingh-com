@@ -2,6 +2,7 @@ import Link from "next/link";
 import Article, { articleMetadata } from "@/components/Article";
 import ErrorGuides from "@/components/ErrorGuides";
 import Cmd from "@/components/Cmd";
+import Explain from "@/components/Explain";
 
 const slug = "git-permission-denied-403";
 export const metadata = articleMetadata(slug);
@@ -38,20 +39,30 @@ export default function Page() {
       </p>
 
       <h2>Check first (these commands change nothing)</h2>
-      <Cmd lines={[
-        ["git remote -v", "which repo am I pushing to?"],
-        ["gh auth status", "which GitHub accounts is gh signed in to?"],
-        ["git config --show-origin --get-all credential.helper", "who stores my login?"],
-      ]} />
-      <p><code>git remote -v</code> prints the address twice, once for fetch and once for push:</p>
-      <Cmd lines={[
-        "origin\thttps://github.com/acme/shop-app.git (fetch)",
-        "origin\thttps://github.com/acme/shop-app.git (push)",
-      ]} />
-      <p>
-        If you use <code>gh</code> with two accounts, <code>gh auth status</code> lists both and marks
-        the one in use:
-      </p>
+      <Explain
+        lines={[
+          "git remote -v",
+          "origin\thttps://github.com/acme/shop-app.git (fetch)",
+          "origin\thttps://github.com/acme/shop-app.git (push)",
+        ]}
+        parts={[
+          { code: "git", kind: "tool", says: "The Git program." },
+          { code: "remote", kind: "what", says: "Your saved links to the copy of this repo on GitHub." },
+          { code: "-v", kind: "flag", says: "Short for --verbose: show each address. Read only." },
+          { code: "acme/shop-app", kind: "other", says: "The repo you are pushing to: owner acme, repo shop-app. Make sure this is the one you meant." },
+        ]}
+        say="Git, which repo am I pushing to?"
+      />
+      <Explain
+        lines={["gh auth status"]}
+        parts={[
+          { code: "gh", kind: "tool", says: "The GitHub CLI: GitHub's own command-line program." },
+          { code: "auth", kind: "what", says: "Your GitHub sign-ins." },
+          { code: "status", kind: "act", says: "List every account gh is signed in to, and which one is active. Read only." },
+        ]}
+        say="GitHub CLI, which accounts am I signed in to, and which one is in use?"
+      />
+      <p>With two accounts, it lists both and marks the one in use:</p>
       <Cmd lines={[
         "github.com",
         "  ✓ Logged in to github.com account jey-personal (...)",
@@ -60,6 +71,21 @@ export default function Page() {
         "  ✓ Logged in to github.com account jey-work (...)",
         "  - Active account: false",
       ]} />
+      <p>If you do not use <code>gh</code>, find out what stores your login instead:</p>
+      <Explain
+        lines={[
+          "git config --show-origin --get-all credential.helper",
+          "file:/Users/you/.gitconfig\tosxkeychain",
+        ]}
+        parts={[
+          { code: "git config", kind: "act", says: "Read or change Git settings. Here it only reads." },
+          { code: "--show-origin", kind: "flag", says: "Also show which settings file each value comes from." },
+          { code: "--get-all", kind: "flag", says: "Show every value for this setting, not just the last one." },
+          { code: "credential.helper", kind: "what", says: "The setting that names your credential helper." },
+          { code: "osxkeychain", kind: "other", says: "The output: the Mac Keychain holds your GitHub login. If it prints nothing, gh may be handling it; gh auth status tells you." },
+        ]}
+        say="Git, which helper stores my GitHub login, and where is that set?"
+      />
 
       <h2>Find your cause</h2>
       <div className="tbl"><table>
@@ -74,37 +100,66 @@ export default function Page() {
 
       <h2>The fix: sign in as the right account</h2>
       <p>If <code>gh</code> holds your login, switch the active account, then tell Git to ask <code>gh</code>:</p>
-      <Cmd lines={[
-        ["gh auth switch", "with two accounts, it flips to the other one"],
-        ["gh auth setup-git", "make gh the helper Git asks for a login"],
-        ["git push", "try again"],
-      ]} />
-      <p><code>gh auth switch</code> confirms the change:</p>
-      <Cmd lines={["✓ Switched active account for github.com to jey-work"]} />
+      <Explain
+        lines={["gh auth switch", "✓ Switched active account for github.com to jey-work"]}
+        parts={[
+          { code: "gh auth", kind: "what", says: "Your GitHub sign-ins in the GitHub CLI." },
+          { code: "switch", kind: "act", says: "Make a different signed-in account the active one. With two accounts, it flips to the other one." },
+          { code: "✓ Switched…", kind: "other", says: "The output: jey-work is now the account gh uses." },
+        ]}
+        say="GitHub CLI, use my other account from now on."
+      />
+      <Explain
+        lines={["gh auth setup-git"]}
+        parts={[
+          { code: "gh auth", kind: "what", says: "Your GitHub sign-ins." },
+          { code: "setup-git", kind: "act", says: "Tell Git to ask gh for the login when it talks to GitHub, so Git uses the account you just switched to. Prints nothing when it works." },
+        ]}
+        say="GitHub CLI, be the one that gives Git my login."
+      />
+      <p>Then run <code>git push</code> again.</p>
       <p>
         With more than two accounts, name the one you want:{" "}
         <code>gh auth switch --user jey-work</code>.
       </p>
       <p>
-        If the Mac Keychain holds the old login instead, erase it. Type the first command, then the
-        two lines, then press Return on an empty line. Nothing prints when it works. Your next push
-        asks you to sign in again.
+        If the Mac Keychain holds the old login instead, erase it. Type the first line and press
+        Return. Nothing happens on screen: Git is waiting. Type the next two lines, then press
+        Return on an empty line. Nothing prints when it works. Your next push asks you to sign in
+        again.
       </p>
-      <Cmd lines={[
-        "git credential-osxkeychain erase",
-        "host=github.com",
-        "protocol=https",
-      ]} />
+      <Explain
+        lines={[
+          "git credential-osxkeychain erase",
+          "host=github.com",
+          "protocol=https",
+        ]}
+        parts={[
+          { code: "git credential-osxkeychain", kind: "tool", says: "Git's helper that talks to the Mac Keychain." },
+          { code: "erase", kind: "act", says: "Delete a saved login. It then waits for you to say which one." },
+          { code: "host=github.com", kind: "val", says: "Which website: github.com." },
+          { code: "protocol=https", kind: "val", says: "Which kind of connection: HTTPS. The empty line after it means: that is all, go." },
+        ]}
+        say="Mac Keychain, forget my saved GitHub login."
+      />
 
       <h2>Two accounts on one laptop?</h2>
       <p>
         If you keep work and personal accounts, you can tie one repo to one account by putting the
         username in its address. Git then asks the helper for that user&apos;s login only:
       </p>
-      <Cmd lines={[
-        "git remote set-url origin https://jey-work@github.com/acme/shop-app.git",
-        ["git remote -v", "check the new address"],
-      ]} />
+      <Explain
+        lines={["git remote set-url origin https://jey-work@github.com/acme/shop-app.git"]}
+        parts={[
+          { code: "git remote", kind: "what", says: "Your saved links to GitHub." },
+          { code: "set-url", kind: "act", says: "Change the address of an existing link." },
+          { code: "origin", kind: "val", says: "Which link: origin, the usual nickname for the GitHub copy." },
+          { code: "jey-work@", kind: "val", says: "The username, before the @. Git now asks for this account's login only." },
+          { code: "github.com/acme/shop-app.git", kind: "val", says: "The same repo address as before." },
+        ]}
+        say="Git, for this repo, always sign in to GitHub as jey-work."
+      />
+      <p>Run <code>git remote -v</code> to check the new address.</p>
 
       <div className="callout warn">
         <p>
@@ -125,7 +180,7 @@ export default function Page() {
       </p>
       <ErrorGuides current={slug} />
       <p className="note">
-        GitHub steps checked on docs.github.com on 24 November 2026. The Git and <code>gh</code> output
+        GitHub steps checked on docs.github.com on 24 November 2026; command breakdowns added on 2 December 2026. The Git and <code>gh</code> output
         above was reproduced in a test repo with Git 2.43 and gh 2.89.
       </p>
     </Article>

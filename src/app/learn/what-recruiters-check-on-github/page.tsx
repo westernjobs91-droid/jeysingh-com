@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Article, { articleMetadata } from "@/components/Article";
-import Cmd from "@/components/Cmd";
+import Explain from "@/components/Explain";
 
 const slug = "what-recruiters-check-on-github";
 export const metadata = articleMetadata(slug);
@@ -49,12 +49,45 @@ export default function Page() {
       </ul>
       <h3>Sunday: show how you work</h3>
       <p>Make your next change the way a team would, even if you are the only one on the project:</p>
-      <Cmd lines={[
-        ["git switch -c fix/readme-typo", "a branch for one change"],
-        ["git commit -am \"docs: fix setup steps in README\"", "a message that says what changed"],
-        ["git push -u origin fix/readme-typo", "share the branch"],
-        ["gh pr create --fill", "open a pull request, then merge it"],
-      ]} />
+      <Explain
+        lines={["git switch -c fix/readme-typo"]}
+        parts={[
+          { code: "git switch", kind: "act", says: "Move to a branch (a separate line of work)." },
+          { code: "-c", kind: "flag", says: "Short for --create: make the branch first, then move onto it." },
+          { code: "fix/readme-typo", kind: "val", says: "The branch name. One branch for one change; the name says what it is for." },
+        ]}
+        say="Git, start a new branch called fix/readme-typo."
+      />
+      <Explain
+        lines={['git commit -am "docs: fix setup steps in README"']}
+        parts={[
+          { code: "git commit", kind: "act", says: "Save a snapshot of your changes." },
+          { code: "-a", kind: "flag", says: "Short for --all: first stage every change to files Git already tracks (new files still need git add)." },
+          { code: "-m", kind: "flag", says: "Short for --message. -am is just -a and -m written together." },
+          { code: '"docs: fix setup steps in README"', kind: "val", says: "A message that says what changed. This is what a recruiter reads in your history." },
+        ]}
+        say="Git, save all my tracked changes with the note: fix setup steps in README."
+      />
+      <Explain
+        lines={["git push -u origin fix/readme-typo"]}
+        parts={[
+          { code: "git push", kind: "act", says: "Upload your commits to GitHub." },
+          { code: "-u", kind: "flag", says: "Short for --set-upstream: remember this link, so next time plain git push and git pull know where to go." },
+          { code: "origin", kind: "val", says: "Where to: origin, the usual nickname for your GitHub copy." },
+          { code: "fix/readme-typo", kind: "val", says: "Which branch to upload." },
+        ]}
+        say="Git, upload my new branch to GitHub and remember the link."
+      />
+      <Explain
+        lines={["gh pr create --fill"]}
+        parts={[
+          { code: "gh", kind: "tool", says: "The GitHub CLI: GitHub's own command-line program." },
+          { code: "pr create", kind: "act", says: "Open a pull request: a request to merge your branch into main, where others can review it." },
+          { code: "--fill", kind: "flag", says: "Use your commit messages as the pull request's title and description, instead of asking you." },
+        ]}
+        say="GitHub, open a pull request for this branch using my commit messages."
+      />
+      <p>Merge the pull request on GitHub when it looks right. That branch, commit and pull request trail is what a recruiter wants to see.</p>
       <p>
         Then keep a habit: commit as you go, a little at a time. Weeks of small, clear commits
         look very different from one upload.
