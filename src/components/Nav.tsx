@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const links = [
   { href: "/", label: "Home" },
@@ -21,14 +22,6 @@ export default function Nav() {
         <Link href="/" className="brand" onClick={() => setOpen(false)}>
           <span aria-hidden="true">~/</span>Jey Singh
         </Link>
-        <button
-          className="nav-toggle"
-          aria-expanded={open}
-          aria-controls="site-menu"
-          onClick={() => setOpen(o => !o)}
-        >
-          {open ? "Close" : "Menu"}
-        </button>
         <nav id="site-menu" className={`nav-links${open ? " open" : ""}`} aria-label="Main">
           {links.map(l => {
             const active = l.href === "/" ? path === "/" : path.startsWith(l.href);
@@ -44,6 +37,17 @@ export default function Nav() {
             );
           })}
         </nav>
+        <div className="nav-tools">
+          <ThemeToggle />
+          <button
+            className="nav-toggle"
+            aria-expanded={open}
+            aria-controls="site-menu"
+            onClick={() => setOpen(o => !o)}
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
       </div>
     </header>
   );
