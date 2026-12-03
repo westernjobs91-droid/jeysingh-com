@@ -47,13 +47,13 @@ The three major cloud providers: Azure excels at enterprise and hybrid workloads
     topics: ["Adoption motivators", "Business outcomes", "Financial considerations", "CAPEX vs OPEX"],
     notes: `Cloud adoption is driven by five key motivators: cost savings, scalability, agility, innovation, and BCDR (Business Continuity and Disaster Recovery).
 
-BCDR is a top motivator in regulated industries. A financial institution that can recover systems in minutes instead of days has a real competitive advantage - cloud makes this achievable without a secondary data center.
+BCDR is a top motivator in regulated industries. A financial institution that can recover systems in minutes instead of days has a real competitive advantage: cloud makes this achievable without a secondary data center.
 
 Cloud adoption produces three categories of business outcomes. Increased revenue and reduced costs: cloud eliminates capital expenditure on hardware and data center operations. Netflix moved to AWS and eliminated physical servers, paying only for demand usage. Improved scalability and reliability: Airbnb dynamically scales infrastructure with user demand and fails over to a secondary region during outages. Increased agility and innovation: GE teams spin up resources instantly for new projects. NASA uses cloud to process vast space mission data rapidly.
 
 Financial considerations: TCO (Total Cost of Ownership) is the full cost of IT including hardware, software, maintenance, support, and migration. ROI measures the financial benefit of cloud adoption versus the cost of migration. Cloud pricing models include pay-as-you-go, reserved instances (up to 72% savings for steady workloads), and spot instances.
 
-The CAPEX to OPEX shift is critical: cloud converts upfront hardware investment (CAPEX) into ongoing usage-based costs (OPEX). CFOs care deeply about this - it changes the financial planning model and is often preferred for budget flexibility.
+The CAPEX to OPEX shift is critical: cloud converts upfront hardware investment (CAPEX) into ongoing usage-based costs (OPEX). CFOs care deeply about this: it changes the financial planning model and is often preferred for budget flexibility.
 
 Key stakeholders in any migration: Executive Sponsors provide strategic direction. Finance manages cost assessment and oversight. Application Owners know the dependencies. Technical Teams execute the work. Line of Business Managers ensure department needs are met.`,
     cheatsheet: [
@@ -69,7 +69,7 @@ Key stakeholders in any migration: Executive Sponsors provide strategic directio
     quiz: [
       { q: "Which financial consideration involves shifting IT expenses from upfront investments to ongoing usage-based costs?", options: ["TCO", "ROI", "OPEX vs CAPEX", "Cloud pricing models"], correct: 2, exp: "OPEX vs CAPEX directly describes the shift from upfront hardware investment to ongoing usage-based cloud billing. TCO is total cost. ROI is return analysis. Pricing models are pay-as-you-go vs reserved." },
       { q: "Which of these is NOT a common business outcome of cloud migration?", options: ["Increased revenue", "Improved scalability", "Adopt new technologies driven by curiosity", "Increased agility"], correct: 2, exp: "Adopt new technologies driven by curiosity has no measurable business value. Valid outcomes are increased revenue, reduced costs, improved scalability, increased agility, and increased innovation." },
-      { q: "Which stakeholder is responsible for assessing costs, performing cost optimization analysis, and providing financial oversight?", options: ["Executive Sponsors", "Finance", "Application Owners", "Technical Teams"], correct: 1, exp: "Finance stakeholders manage all financial aspects - cost/benefit assessment, cost optimization analysis, and financial oversight throughout the project." },
+      { q: "Which stakeholder is responsible for assessing costs, performing cost optimization analysis, and providing financial oversight?", options: ["Executive Sponsors", "Finance", "Application Owners", "Technical Teams"], correct: 1, exp: "Finance stakeholders manage all financial aspects: cost/benefit assessment, cost optimization analysis, and financial oversight throughout the project." },
       { q: "What does the Cloud Center of Excellence (CCoE) primarily do?", options: ["Manage security risks", "Accelerate cloud adoption and build reusable patterns", "Design reference architectures", "Provide cloud services"], correct: 1, exp: "The CCoE's primary duty is to accelerate cloud adoption. It builds reusable deployment packages, maintains the cloud platform, and standardizes tools. It is not the security team or architecture team." },
     ],
   },
@@ -77,7 +77,7 @@ Key stakeholders in any migration: Executive Sponsors provide strategic directio
     id: 3,
     title: "Cloud Service Models Deep Dive",
     topics: ["Shared responsibility model", "IaaS in depth", "PaaS in depth", "SaaS in depth"],
-    notes: `The shared responsibility model defines exactly which layers you manage versus which the cloud provider manages. Data and Access is always your responsibility - even in SaaS. This is tested heavily on AZ-104.
+    notes: `The shared responsibility model defines exactly which layers you manage versus which the cloud provider manages. Data and Access is always your responsibility: even in SaaS. This is tested heavily on AZ-104.
 
 In IaaS you manage: Data, Applications, Runtime, Operating System. Provider manages: Virtual Machine, Compute, Networking, Storage.
 
@@ -85,7 +85,7 @@ In PaaS you manage: Data and Applications only. Provider manages everything else
 
 In SaaS the provider manages everything. You only consume the software.
 
-The Pizza-as-a-Service analogy: On-premises means you do everything - buy kitchen, oven, ingredients, cook. IaaS means the provider gives you the kitchen and oven, you bring ingredients and cook. PaaS means the provider gives kitchen, oven, and dough - you choose toppings and cook. SaaS means you walk in and the pizza is already made.
+The Pizza-as-a-Service analogy: On-premises means you do everything: buy kitchen, oven, ingredients, cook. IaaS means the provider gives you the kitchen and oven, you bring ingredients and cook. PaaS means the provider gives kitchen, oven, and dough: you choose toppings and cook. SaaS means you walk in and the pizza is already made.
 
 Common IaaS business scenarios: Development and testing environments (spin up and deprovision quickly), lift-and-shift migration (Azure Site Recovery), storage and backup (Azure Blob Storage), web application hosting on VMs, and high-performance computing for simulations.
 
@@ -103,10 +103,10 @@ Key Azure PaaS services: Azure App Service for web apps and APIs (supports .NET,
       { term: "Azure Load Balancer", def: "Distributes incoming network traffic across multiple VMs for HA and scalability. Layer 4." },
     ],
     quiz: [
-      { q: "In which service model is data and access ALWAYS your responsibility?", options: ["IaaS only", "IaaS and PaaS", "PaaS and SaaS", "All models including SaaS"], correct: 3, exp: "Data and Access is always the customer's responsibility in every service model - IaaS, PaaS, and SaaS. Even when a provider manages everything else, you are responsible for who can access your data." },
+      { q: "In which service model is data and access ALWAYS your responsibility?", options: ["IaaS only", "IaaS and PaaS", "PaaS and SaaS", "All models including SaaS"], correct: 3, exp: "Data and Access is always the customer's responsibility in every service model: IaaS, PaaS, and SaaS. Even when a provider manages everything else, you are responsible for who can access your data." },
       { q: "In the pizza analogy, which model means the provider gives you the kitchen and oven but you bring ingredients and cook?", options: ["On-premises", "IaaS", "PaaS", "SaaS"], correct: 1, exp: "IaaS in the pizza analogy means the provider supplies the kitchen and oven (infrastructure) but you bring dough and toppings (OS, apps, data) and do the cooking (management)." },
       { q: "Which Azure service automatically scales a group of identical VMs based on demand?", options: ["Azure Load Balancer", "Azure App Service", "VM Scale Sets", "Azure Functions"], correct: 2, exp: "Azure VM Scale Sets create and manage groups of identical VMs that automatically scale up or down based on demand or a schedule. Load Balancer distributes traffic. App Service is PaaS. Functions is serverless." },
-      { q: "Which layer does the provider manage in IaaS but NOT in on-premises?", options: ["Data", "Applications", "Operating System", "Compute and Networking"], correct: 3, exp: "In IaaS, the provider manages the physical compute, networking, and storage hardware - the layers below the OS. In on-premises, you own and manage all of these physical resources yourself." },
+      { q: "Which layer does the provider manage in IaaS but NOT in on-premises?", options: ["Data", "Applications", "Operating System", "Compute and Networking"], correct: 3, exp: "In IaaS, the provider manages the physical compute, networking, and storage hardware: the layers below the OS. In on-premises, you own and manage all of these physical resources yourself." },
     ],
   },
   {
@@ -125,7 +125,7 @@ Refactor (Rearchitect): Restructure or rewrite the core architecture for cloud-n
 
 The key distinction: Replatforming modifies without changing fundamental architecture. Refactoring restructures the architecture itself. Rehosting does not change anything at all.
 
-When asked to choose a strategy: if the goal is speed or the app is simple - Rehost. If the goal is modernize with minimal code changes - Replatform. If the goal is full cloud-native transformation - Refactor. If the app is no longer needed - Retire.`,
+When asked to choose a strategy: if the goal is speed or the app is simple: Rehost. If the goal is modernize with minimal code changes: Replatform. If the goal is full cloud-native transformation: Refactor. If the app is no longer needed: Retire.`,
     cheatsheet: [
       { term: "Retire", def: "Decommission. App no longer needed. Reduces cost and attack surface. No cloud benefit." },
       { term: "Rehost", def: "Lift and shift to cloud VM. No code changes. Fastest. Low cloud benefit. Azure Site Recovery." },
@@ -137,7 +137,7 @@ When asked to choose a strategy: if the goal is speed or the app is simple - Reh
     ],
     quiz: [
       { q: "Which strategy involves no code changes and moves the app to the cloud as-is?", options: ["Refactor", "Replatform", "Rehost", "Retire"], correct: 2, exp: "Rehost (lift and shift) moves the application to cloud with no significant modifications. It uses IaaS and preserves existing architecture exactly. Fastest but lowest cloud benefit." },
-      { q: "Moving a .NET app from an Azure VM to Azure App Service is an example of which strategy?", options: ["Refactor", "Rehost", "Retire", "Replatform"], correct: 3, exp: "Replatforming makes targeted modifications to adopt PaaS without rewriting the core architecture. VM to App Service is the classic replatforming example - the code barely changes but the hosting model moves to managed PaaS." },
+      { q: "Moving a .NET app from an Azure VM to Azure App Service is an example of which strategy?", options: ["Refactor", "Rehost", "Retire", "Replatform"], correct: 3, exp: "Replatforming makes targeted modifications to adopt PaaS without rewriting the core architecture. VM to App Service is the classic replatforming example: the code barely changes but the hosting model moves to managed PaaS." },
       { q: "Which strategy should you choose when an app is outdated and no longer serves a business purpose?", options: ["Rehost", "Replatform", "Retire", "Refactor"], correct: 2, exp: "Retire means decommissioning apps that are no longer needed. It eliminates maintenance costs, reduces the security attack surface, and simplifies the environment." },
       { q: "What is the key difference between replatforming and refactoring?", options: ["Replatform is faster", "Replatform keeps core architecture intact; refactor restructures it", "Refactor uses less code changes", "They are the same strategy"], correct: 1, exp: "Replatforming makes targeted modifications without touching the fundamental architecture. Refactoring restructures or rewrites the core architecture itself for cloud-native capabilities like microservices and serverless." },
     ],
@@ -148,29 +148,29 @@ When asked to choose a strategy: if the goal is speed or the app is simple - Reh
     topics: ["Azure App Service features", "Creating a web app", "Supported languages", "DevOps integration"],
     notes: `Azure App Service is a fully managed PaaS platform for hosting web applications, REST APIs, and mobile backends over HTTPS. It is the primary replatforming target when moving .NET, Node.js, Java, Python, PHP, or Ruby web apps away from IaaS VMs.
 
-Key features of Azure App Service: The platform auto-patches and maintains the OS and language frameworks - you focus on code. It supports manual or automatic scaling with global datacenter infrastructure. Security and compliance: ISO, SOC, and PCI compliance built in. DevOps integration: CI/CD with Azure DevOps, GitHub, BitBucket, Docker Hub, and Azure Container Registry. Built-in authentication with Azure AD, Google, Facebook, Twitter, and Microsoft accounts. Staging environments: deployment slots let you test in staging before swapping to production with near-zero downtime.
+Key features of Azure App Service: The platform auto-patches and maintains the OS and language frameworks: you focus on code. It supports manual or automatic scaling with global datacenter infrastructure. Security and compliance: ISO, SOC, and PCI compliance built in. DevOps integration: CI/CD with Azure DevOps, GitHub, BitBucket, Docker Hub, and Azure Container Registry. Built-in authentication with Microsoft Entra ID (formerly Azure AD), Google, Facebook, X (formerly Twitter) and other OpenID Connect providers. Staging environments: deployment slots let you test in staging before swapping to production with near-zero downtime.
 
-Language support: .NET, .NET Core, Java, Ruby, Node.js, PHP, and Python. All are supported - this is a frequent exam question.
+Language support: .NET, .NET Core, Java, Ruby, Node.js, PHP, and Python. All are supported: this is a frequent exam question.
 
 Creating an Azure Web App in 9 steps: Sign in to portal.azure.com. Click Create a resource. Search for Web App. Configure Basics: subscription, resource group, app name, OS, runtime stack, region, App Service Plan. Configure additional settings for deployment, networking, Application Insights. Review and create. Wait for deployment. Access via the URL shown on the overview page. The default domain URL shows a placeholder page confirming the app is live.
 
 Pricing: pay only for Azure compute resources used, based on the App Service Plan selected. The Free tier (F1) is available for development and testing.
 
-App Service is the right answer when you want to eliminate OS patching, get built-in autoscaling, and use deployment slots for safer releases - as long as you do not need OS-level customization.`,
+App Service is the right answer when you want to eliminate OS patching, get built-in autoscaling, and use deployment slots for safer releases: as long as you do not need OS-level customization.`,
     cheatsheet: [
       { term: "Azure App Service", def: "Fully managed PaaS for web apps, REST APIs, mobile backends. Auto-patches OS, built-in scaling, deployment slots." },
-      { term: "Supported languages", def: ".NET, .NET Core, Java, Ruby, Node.js, PHP, Python - all supported. This is a common exam question." },
+      { term: "Supported languages", def: ".NET, .NET Core, Java, Ruby, Node.js, PHP, Python: all supported. This is a common exam question." },
       { term: "Deployment slots", def: "Separate live environments (staging) with their own URL. Swap to production with near-zero downtime. Instant rollback available." },
       { term: "App Service Plan", def: "Defines compute resources and pricing tier. Free (F1), Shared (D1), Basic, Standard, Premium, Isolated." },
       { term: "CI/CD support", def: "Integrates with Azure DevOps, GitHub, BitBucket, Docker Hub, Azure Container Registry for automated deployments." },
-      { term: "Built-in auth", def: "Azure AD, Google, Facebook, Twitter, Microsoft accounts. No code needed for basic authentication." },
+      { term: "Built-in auth", def: "Microsoft Entra ID (formerly Azure AD), Google, Facebook, X (formerly Twitter) and other OpenID Connect providers. No code needed for basic authentication." },
       { term: "Zone redundancy", def: "Distributes instances across availability zones. Requires minimum 3 instances. Premium tier only." },
     ],
     quiz: [
       { q: "Which programming languages are supported by Azure App Service?", options: [".NET and Java only", "PHP and Python only", "All of the above (.NET, Java, PHP, Python, Node.js, Ruby)", ".NET Core and Node.js only"], correct: 2, exp: "Azure App Service supports ALL of: .NET, .NET Core, Java, Ruby, Node.js, PHP, and Python. The answer is always 'all of the above' when options list subsets of these languages." },
       { q: "What is a deployment slot in Azure App Service?", options: ["A pricing tier", "A separate live environment for testing before production swap", "A language runtime option", "A networking configuration"], correct: 1, exp: "A deployment slot is a separate live instance (like staging) with its own URL. You deploy and test there, then swap into production with near-zero downtime. You can swap back instantly if something breaks." },
-      { q: "What is the primary advantage of App Service over a VM for hosting a web app?", options: ["Lower cost always", "Full OS-level control", "No OS patching, built-in autoscaling, deployment slots", "Supports more languages"], correct: 2, exp: "App Service eliminates OS patching, provides built-in autoscaling, and offers deployment slots for safer releases. The trade-off is less OS-level control - but most web apps do not need that." },
-      { q: "Which statement about App Service pricing is correct?", options: ["You pay per request", "You pay based on the App Service Plan selected", "It is always free", "You pay per language runtime"], correct: 1, exp: "App Service pricing is based on the App Service Plan - the compute tier you select. A Free plan (F1) exists for testing. Production workloads use Basic, Standard, or Premium plans." },
+      { q: "What is the primary advantage of App Service over a VM for hosting a web app?", options: ["Lower cost always", "Full OS-level control", "No OS patching, built-in autoscaling, deployment slots", "Supports more languages"], correct: 2, exp: "App Service eliminates OS patching, provides built-in autoscaling, and offers deployment slots for safer releases. The trade-off is less OS-level control: but most web apps do not need that." },
+      { q: "Which statement about App Service pricing is correct?", options: ["You pay per request", "You pay based on the App Service Plan selected", "It is always free", "You pay per language runtime"], correct: 1, exp: "App Service pricing is based on the App Service Plan: the compute tier you select. A Free plan (F1) exists for testing. Production workloads use Basic, Standard, or Premium plans." },
     ],
   },
   {
@@ -181,13 +181,13 @@ App Service is the right answer when you want to eliminate OS patching, get buil
 
 The five types of DBMS: Relational organizes data in tables with rows and columns, uses SQL. Most common (MySQL, SQL Server). Distributed spreads databases across a network with centralized management. Hierarchical arranges data in a tree-like parent-child structure. Object-Oriented stores data as objects similar to OOP. Network allows records to have multiple parent and child records, more flexible than hierarchical.
 
-Azure Database for MySQL is a fully managed PaaS database service. Key characteristics: central administrative point for multiple databases within a single server resource. Creating the server creates a namespace for databases - deleting the server deletes all contained databases. Can host a single database (dedicated resources) or multiple databases (shared resources). Pricing is per-server based on pricing tier, vCores, and storage in GB.
+Azure Database for MySQL is a fully managed PaaS database service. Today it means Flexible Server; the older Single Server option was retired in 2024. Key characteristics: central administrative point for multiple databases within a single server resource. Creating the server creates a namespace for databases: deleting the server deletes all contained databases. Can host a single database (dedicated resources) or multiple databases (shared resources). Pricing is per-server based on pricing tier, vCores, and storage in GB.
 
-Two offline migration options for moving on-premises MySQL to Azure: Export and Import uses MySQL Workbench to export the database and import it into Azure Database for MySQL - best for selective migration of specific tables. Dump and Restore uses mysqldump tool for a full database dump then restore to Azure - best for efficiently moving the entire database in one operation.
+Two offline migration options for moving on-premises MySQL to Azure: Export and Import uses MySQL Workbench to export the database and import it into Azure Database for MySQL: best for selective migration of specific tables. Dump and Restore uses mysqldump tool for a full database dump then restore to Azure: best for efficiently moving the entire database in one operation.
 
 An offline migration takes a snapshot of the source database at a point in time. Changes made to the source after the snapshot are NOT reflected in the target. This is the key limitation of offline migration.
 
-Replatforming to Azure Database for MySQL eliminates OS patching, database patching, backups, and HA configuration - all handled by Azure. This is why it is one of the most common replatforming moves.`,
+Replatforming to Azure Database for MySQL eliminates OS patching, database patching, backups, and HA configuration: all handled by Azure. This is why it is one of the most common replatforming moves.`,
     cheatsheet: [
       { term: "Relational DBMS", def: "Data in tables with rows and columns. Uses SQL. Most common type. Examples: MySQL, SQL Server, PostgreSQL." },
       { term: "Azure DB for MySQL", def: "Fully managed PaaS MySQL. Azure handles patching, backups, HA. Pricing: per-server, based on tier, vCores, storage." },
@@ -198,7 +198,7 @@ Replatforming to Azure Database for MySQL eliminates OS patching, database patch
       { term: "PaaS DB benefit", def: "Eliminates OS patching, DB engine patching, manual backups, HA configuration. Azure handles all of it." },
     ],
     quiz: [
-      { q: "What is an example of an Azure DBMS service?", options: ["Azure Service Bus", "Azure Active Directory", "Azure Event Hub", "Azure Database for MySQL"], correct: 3, exp: "Azure Database for MySQL is a managed database service (DBMS). Azure Service Bus is a messaging service. Azure AD is identity management. Azure Event Hub is a data streaming service." },
+      { q: "What is an example of an Azure DBMS service?", options: ["Azure Service Bus", "Microsoft Entra ID", "Azure Event Hubs", "Azure Database for MySQL"], correct: 3, exp: "Azure Database for MySQL is a managed database service (DBMS). Azure Service Bus is a messaging service. Microsoft Entra ID (formerly Azure Active Directory) is identity management. Azure Event Hubs is a data streaming service." },
       { q: "What is the primary difference between replatforming and refactoring?", options: ["Replatforming breaks apps into microservices", "Replatforming modifies without changing architecture; refactoring restructures core architecture", "Refactoring moves apps without any modifications", "They are two terms for the same strategy"], correct: 1, exp: "Replatforming makes targeted modifications without changing the fundamental architecture. Refactoring restructures or rewrites the core architecture for cloud-native capabilities like microservices, serverless, and containers." },
       { q: "What happens to databases when you delete an Azure Database for MySQL server?", options: ["They are backed up automatically", "They move to another server", "All databases in that server are deleted", "They become standalone databases"], correct: 2, exp: "In Azure Database for MySQL, the server is the parent resource that provides a namespace. Deleting the server permanently deletes all contained databases. Always back up before deleting a server." },
       { q: "Which migration method is best for moving an entire MySQL database in one operation?", options: ["Export and Import using MySQL Workbench", "Dump and Restore using mysqldump", "Azure Migrate appliance", "Azure Database Migration Service"], correct: 1, exp: "Dump and Restore using the mysqldump tool performs a full database export then restores the entire database to Azure at once. Export and Import using MySQL Workbench is better for selective migration of specific tables." },

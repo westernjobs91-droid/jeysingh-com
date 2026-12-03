@@ -305,7 +305,11 @@ export default function Page() {
       </p>
       <p className="note">
         Every command output on this page was reproduced with Git 2.43.0 in a test repository on
-        2 December 2026. Your commit IDs will be different.
+        2 December 2026. Your commit IDs will be different. Official reference:{" "}
+        <a href="https://git-scm.com/docs/git-restore">git restore</a>,{" "}
+        <a href="https://git-scm.com/docs/git-reset">git reset</a>,{" "}
+        <a href="https://git-scm.com/docs/git-revert">git revert</a> and{" "}
+        <a href="https://git-scm.com/docs/git-reflog">git reflog</a> on git-scm.com.
       </p>
     </Article>
   );

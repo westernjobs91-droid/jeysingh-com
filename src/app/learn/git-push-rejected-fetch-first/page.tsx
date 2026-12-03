@@ -178,6 +178,9 @@ export default function Page() {
       <p className="note">
         Every message on this page was reproduced with Git 2.43.0 on 2 December 2026, using a
         test repo standing in for GitHub; only the address was changed to a GitHub-style one.
+        Official reference: <a href="https://git-scm.com/docs/git-pull">git pull</a> and{" "}
+        <a href="https://git-scm.com/docs/git-push">git push</a> on git-scm.com, and GitHub&apos;s{" "}
+        <a href="https://docs.github.com/en/get-started/using-git/dealing-with-non-fast-forward-errors">Dealing with non-fast-forward errors</a>.
       </p>
     </Article>
   );

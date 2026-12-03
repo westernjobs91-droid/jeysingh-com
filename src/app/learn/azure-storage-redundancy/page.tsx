@@ -94,6 +94,9 @@ export default function Page() {
 
       <h2>The catches people miss</h2>
       <ul>
+        <li><strong>Geo copies are not instant.</strong> GRS and GZRS copy to the second region asynchronously, so the last few writes can be lost in a regional disaster. Check the Last Sync Time (shown below).</li>
+        <li><strong>Durable is not the same as available.</strong> GRS keeps your data safe if a region goes down, but you cannot read or write it until there is a failover.</li>
+        <li><strong>RA- does not fail over for you.</strong> RA-GRS and RA-GZRS let you read the second region at any time, but writing there still needs a failover.</li>
         <li><strong>Archive tier:</strong> blob archive is not supported on ZRS, GZRS or RA-GZRS accounts. If you need archive, use LRS, GRS or RA-GRS.</li>
         <li><strong>Premium accounts:</strong> premium block blob and SSD file share accounts offer LRS or ZRS. Premium page blobs are LRS only. Geo options need a standard general-purpose v2 account.</li>
         <li><strong>Azure Files:</strong> geo-redundancy is only for standard (HDD) file shares, and there is no read access to the second region. An RA-GRS account treats its file shares as plain GRS.</li>
@@ -237,7 +240,7 @@ export default function Page() {
         <Link href="/learn/read-azure-cli">how to read any Azure CLI command</Link>.
       </p>
       <p className="note">
-        Facts checked against Microsoft Learn (Azure Storage redundancy) on 27 November 2026.
+        Facts checked against <a href="https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy">Azure Storage redundancy on Microsoft Learn</a> on 27 November 2026.
       </p>
     </Article>
   );

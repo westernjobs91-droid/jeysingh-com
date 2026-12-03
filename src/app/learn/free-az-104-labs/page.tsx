@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Article, { articleMetadata } from "@/components/Article";
-import Cmd from "@/components/Cmd";
+import Explain from "@/components/Explain";
 import { site } from "@/lib/site";
 
 const slug = "free-az-104-labs";
@@ -33,7 +33,7 @@ export default function Page() {
         <li><strong>Written as tickets.</strong> Each lab is a task a junior Azure administrator gets in the first months on the job, not a click-along demo.</li>
         <li><strong>Three scripts per lab.</strong> <code>deploy.sh</code> builds it, <code>verify.sh</code> prints PASS or FAIL for each check, and <code>cleanup.sh</code> deletes everything it made.</li>
         <li><strong>Tested live.</strong> All 12 labs and the capstone were run end to end in a real Azure subscription in November 2026.</li>
-        <li><strong>Built to keep costs tiny.</strong> Every lab lives in one resource group, and a setup script adds a US$20 monthly budget alert before you start.</li>
+        <li><strong>Built to keep costs tiny.</strong> Every lab lives in one resource group, and a setup script adds a monthly budget alert (20 in your billing currency) before you start.</li>
       </ul>
 
       <h2>The labs</h2>
@@ -53,20 +53,64 @@ export default function Page() {
         in and has the Azure CLI. Use a subscription you are allowed to break, never your
         employer&apos;s production one.
       </p>
-      <Cmd lines={[
-        "git clone https://github.com/azureawscert-a11y/az104-field-labs.git",
-        "cd az104-field-labs",
-        "chmod +x labs/*/*.sh capstone/*.sh tools/*.sh",
-        "",
-        ["EMAIL=you@example.com bash tools/setup-subscription.sh", "once: providers + budget alert"],
-        ["bash tools/check-region.sh", "once: finds a region and VM size you can use"],
-        "",
-        "cd labs/03-storage-sas-lifecycle",
-        ["cat README.md", "read the ticket first"],
-        ["./deploy.sh", "build it"],
-        ["./verify.sh", "PASS / FAIL: explain the result"],
-        ["./cleanup.sh", "delete it the same day"],
-      ]} />
+      <p>Open Cloud Shell with the <code>&gt;_</code> button at the top of the Azure portal and choose <strong>Bash</strong>. Then get the labs:</p>
+      <Explain
+        lines={[
+          "git clone https://github.com/azureawscert-a11y/az104-field-labs.git",
+          "cd az104-field-labs",
+        ]}
+        parts={[
+          { code: "git clone", kind: "act", says: "Download a copy of a repo (a project tracked by Git) into a new folder. No GitHub account needed." },
+          { code: "https://github.com/…/az104-field-labs.git", kind: "val", says: "The labs repo on GitHub." },
+          { code: "cd az104-field-labs", kind: "tool", says: "cd is short for change directory: move into the new folder. Run every later command from here." },
+        ]}
+        say="Download the labs and go into the folder."
+      />
+      <Explain
+        lines={["chmod +x labs/*/*.sh capstone/*.sh tools/*.sh"]}
+        parts={[
+          { code: "chmod", kind: "tool", says: "Short for change mode: change what a file is allowed to do." },
+          { code: "+x", kind: "flag", says: "Add permission to run it (x for execute), so ./deploy.sh works." },
+          { code: "labs/*/*.sh …", kind: "val", says: "Which files. * means any name, so labs/*/*.sh is every .sh script in every lab folder." },
+        ]}
+        say="Allow every lab script to run."
+      />
+      <p>Once per subscription, before the first lab, run the two setup scripts:</p>
+      <Explain
+        lines={["EMAIL=you@example.com bash tools/setup-subscription.sh"]}
+        parts={[
+          { code: "EMAIL=you@example.com", kind: "val", says: "Gives the script your email for this one run. Replace it with your own: the budget alerts go there." },
+          { code: "bash", kind: "tool", says: "Run a script: a text file of commands." },
+          { code: "tools/setup-subscription.sh", kind: "val", says: "Turns on the Azure services the labs need and creates a monthly budget of 20 in your billing currency, with email alerts at 50%, 80% and 100%." },
+        ]}
+        say="Set up my subscription for the labs and email me if spending passes my budget."
+      />
+      <Explain
+        lines={["bash tools/check-region.sh"]}
+        parts={[
+          { code: "bash", kind: "tool", says: "Run a script." },
+          { code: "tools/check-region.sh", kind: "val", says: "Finds a region and a VM size your subscription is allowed to use. It only asks Azure to check (a preflight), so it creates nothing, and it saves the answer for every lab." },
+        ]}
+        say="Find me a region and VM size that will work."
+      />
+      <p>Then, for every lab (lab 03 as the example):</p>
+      <Explain
+        lines={[
+          "cd labs/03-storage-sas-lifecycle",
+          "cat README.md",
+          "./deploy.sh",
+          "./verify.sh",
+          "./cleanup.sh",
+        ]}
+        parts={[
+          { code: "cd labs/03-…", kind: "tool", says: "Move into the lab's folder." },
+          { code: "cat README.md", kind: "tool", says: "Print the ticket. Read it first: it says what the business wants." },
+          { code: "./deploy.sh", kind: "act", says: "Build the lab in its own resource group. The ./ means: the script in this folder." },
+          { code: "./verify.sh", kind: "act", says: "Check it. Prints PASS or FAIL for each item. Before you move on, explain why each one passed." },
+          { code: "./cleanup.sh", kind: "act", says: "Delete everything the lab created, so it stops costing money. Run it the same day." },
+        ]}
+        say="Go into lab 03, read the ticket, build it, check it, then delete it."
+      />
       <p>
         Then do the part that teaches you the most: read <code>deploy.sh</code>, delete the lab,
         and rebuild it by typing the commands yourself.
@@ -91,7 +135,12 @@ export default function Page() {
       </p>
       <p>
         New to the Azure CLI? Start with <Link href="/learn/read-azure-cli">how to read any Azure CLI command</Link>.
+        To see which exam skills each lab covers, use the <Link href="/learn/az-104-study-map">AZ-104 domain map</Link>.
         The labs are free in <a href={site.labsRepo}>the az104-field-labs repo</a>, with or without the book.
+      </p>
+      <p className="note">
+        All 12 labs and the capstone were run end to end on a new Pay-As-You-Go subscription in
+        November 2026. Commands and setup steps match the labs repo as of 2 December 2026.
       </p>
     </Article>
   );

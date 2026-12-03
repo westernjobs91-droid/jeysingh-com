@@ -201,7 +201,7 @@ export default function Page() {
         <tbody>
           <tr><td><code>git push</code></td><td>Upload your new commits to the remote.</td></tr>
           <tr><td><code>git fetch</code></td><td>Download the remote&apos;s new commits, without changing your files.</td></tr>
-          <tr><td><code>git pull</code></td><td>Fetch, then merge those commits into your current branch.</td></tr>
+          <tr><td><code>git pull</code></td><td>Fetch, then combine those commits with your current branch (by merging, or by rebasing with <code>git pull --rebase</code>).</td></tr>
         </tbody>
       </table></div>
       <p>

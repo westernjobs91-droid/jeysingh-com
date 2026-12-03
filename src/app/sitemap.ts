@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 import { articles } from "@/lib/articles";
 
 const paths = [
-  "", "/books", "/books/az-104", "/books/git", "/portfolio", "/learn", "/learn/read-azure-cli",
+  "", "/books", "/books/az-104", "/books/git", "/portfolio", "/learn",
   "/learn/cloud-migration", "/about", "/contact", "/roadmap",
 ];
 

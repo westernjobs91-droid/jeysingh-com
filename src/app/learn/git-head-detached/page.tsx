@@ -221,6 +221,8 @@ export default function Page() {
       <ErrorGuides current={slug} />
       <p className="note">
         Every message on this page was copied from Git 2.43.0 in a test repository on 1 December 2026.
+        Official reference: <a href="https://git-scm.com/docs/git-switch">git switch</a> and{" "}
+        <a href="https://git-scm.com/docs/git-reflog">git reflog</a> on git-scm.com.
       </p>
     </Article>
   );

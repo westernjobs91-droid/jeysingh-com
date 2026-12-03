@@ -66,7 +66,14 @@ export const articles: ArticleMeta[] = [
     title: "12 free AZ-104 hands-on labs (with scripts and costs)",
     description:
       "Free AZ-104 labs written as workplace tickets, each with deploy, verify and cleanup scripts, tested live in Azure in November 2026, with rough costs.",
-    topic: "AZ-104", book: "az104", published: "2026-11-16", updated: "2026-11-16", minutes: 5,
+    topic: "AZ-104", book: "az104", published: "2026-11-16", updated: "2026-12-02", minutes: 5,
+  },
+  {
+    slug: "read-azure-cli",
+    title: "How to read any Azure CLI command",
+    description:
+      "Every az command follows one pattern: tool, what you manage, action, then details. Learn to read Azure CLI and PowerShell commands you have never seen.",
+    topic: "AZ-104", book: "az104", published: "2026-11-16", updated: "2026-12-02", minutes: 6,
   },
   {
     slug: "azure-storage-redundancy",
@@ -101,7 +108,7 @@ export const articles: ArticleMeta[] = [
     title: "Fix \"HEAD detached at\": get back to a branch",
     description:
       "HEAD detached at abc1234? You are on a commit, not a branch. Get back with git switch main, and keep any commits you made with git switch -c.",
-    topic: "Git", book: "git", published: "2026-12-01", updated: "2026-12-01", minutes: 6,
+    topic: "Git", book: "git", published: "2026-12-01", updated: "2026-12-02", minutes: 6,
   },
 ];
 
