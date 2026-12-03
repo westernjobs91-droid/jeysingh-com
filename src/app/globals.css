@@ -30,6 +30,7 @@
   --inline-code-bg: #17172b;
   --chip-val-bg: #1c1c33;
   --grid-line: #ffffff08;
+  --red: #f87171;
   color-scheme: dark;
 }
 
@@ -57,6 +58,7 @@
   --inline-code-bg: #f1eef9;
   --chip-val-bg: #f1eef9;
   --grid-line: #15122a0a;
+  --red: #b91c1c;
   color-scheme: light;
 }
 
@@ -356,3 +358,6 @@ details.answer summary { cursor: pointer; color: var(--purple); font-weight: 600
 .gloss dd .note { display: block; margin-top: 0.2rem; }
 .az-index { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
 .az-index a { font: 600 0.85rem var(--mono); padding: 0.2rem 0.55rem; border: 1px solid var(--border2); border-radius: 6px; text-decoration: none; }
+
+/* keep commands in diagram captions on one line */
+figcaption code { white-space: nowrap; }

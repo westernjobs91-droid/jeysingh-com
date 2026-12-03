@@ -356,7 +356,7 @@ export default function CloudMigrationPage() {
                                   let bg = "var(--surface)", border = "1px solid var(--border2)", color = "var(--body)";
                                   if (answered) {
                                     if (oi === q.correct) { bg = "var(--purple-deep)"; border = "1px solid #8b5cf650"; color = "var(--purple)"; }
-                                    else if (oi === selected) { bg = "#f8717114"; border = "1px solid #ef444450"; color = "#f87171"; }
+                                    else if (oi === selected) { bg = "#f8717114"; border = "1px solid #ef444450"; color = "var(--red)"; }
                                   }
                                   return (
                                     <button key={oi} onClick={() => !answered && answer(mod.id, qi, oi)} style={{
