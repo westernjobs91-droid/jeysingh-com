@@ -229,6 +229,11 @@ export default function Page() {
         <Link href="/learn/git-reset-vs-revert-vs-restore">git revert vs reset vs restore</Link>{" "}
         covers undoing a change in each place.
       </p>
+      <p>
+        Ready to try it with your own hands? The{" "}
+        <Link href="/learn/git-practice-drill">free Git practice drill</Link> walks you through
+        all three places with a real practice repo and a checker that prints PASS or FAIL.
+      </p>
       <p className="note">
         Every output on this page was copied from Git 2.43.0 in a test repository on 2 December
         2026. Official reference: <a href="https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F">What is Git?</a> in the Pro Git book on git-scm.com.

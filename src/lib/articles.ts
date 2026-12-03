@@ -13,18 +13,25 @@ export type ArticleMeta = {
 
 export const articles: ArticleMeta[] = [
   {
-    slug: "az-104-study-map",
-    title: "AZ-104 domain map: free labs and guides",
-    description:
-      "The five AZ-104 exam domains and their weights, which free labs and guides cover each skill area, and what to study elsewhere. Checked on Microsoft Learn.",
-    topic: "AZ-104", book: "az104", published: "2026-12-02", updated: "2026-12-02", minutes: 6,
-  },
-  {
     slug: "how-git-works",
     title: "How Git works: files, staging and commits",
     description:
       "How Git thinks, in plain English: the three places a change lives, what a commit, a branch, HEAD and origin really are, with real output and one diagram.",
     topic: "Git", book: "git", published: "2026-12-02", updated: "2026-12-02", minutes: 8,
+  },
+  {
+    slug: "git-practice-drill",
+    title: "Free Git practice drill: split messy changes",
+    description:
+      "A free hands-on Git drill: a practice repo with a mess, a work ticket and a checker that prints PASS or FAIL. Practise git diff, git add -p and git restore.",
+    topic: "Git", book: "git", published: "2026-12-02", updated: "2026-12-02", minutes: 30,
+  },
+  {
+    slug: "az-104-study-map",
+    title: "AZ-104 domain map: free labs and guides",
+    description:
+      "The five AZ-104 exam domains and their weights, which free labs and guides cover each skill area, and what to study elsewhere. Checked on Microsoft Learn.",
+    topic: "AZ-104", book: "az104", published: "2026-12-02", updated: "2026-12-02", minutes: 6,
   },
   {
     slug: "git-errors",
