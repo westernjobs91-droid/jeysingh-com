@@ -52,8 +52,8 @@ export default function Page() {
         say="Git, give me cart.js as it was two commits ago."
       />
       <p>
-        You will also see older forms of the same thing: <code>git checkout -- file</code> and
-        <code> git reset HEAD file</code>. They still work. <code>restore</code> is the clearer name.
+        You will also see older forms of the same thing: <code>git checkout -- file</code> and{" "}
+        <code>git reset HEAD file</code>. They still work. <code>restore</code> is the clearer name.
       </p>
 
       <h2>git reset: move your branch back</h2>
