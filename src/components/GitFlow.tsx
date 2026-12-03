@@ -17,7 +17,7 @@ export default function GitFlow() {
   );
   return (
     <figure className="diagram">
-      <svg viewBox="0 0 360 290" role="img" aria-labelledby="gf-title gf-desc">
+      <svg viewBox="0 0 360 300" role="img" aria-labelledby="gf-title gf-desc">
         <title id="gf-title">Where a change lives in Git</title>
         <desc id="gf-desc">
           Your files, then git add copies a change to the staging area, then git commit saves the staging area into history.
@@ -32,7 +32,7 @@ export default function GitFlow() {
         {arrow(76, "git add", "git diff")}
         {box(120, "Staging area", "what goes into the next commit", "var(--blue)")}
         {arrow(188, "git commit", "git diff --staged")}
-        {box(224, "History", "saved commits, each with an ID", "var(--green)")}
+        {box(234, "History", "saved commits, each with an ID", "var(--green)")}
       </svg>
       <figcaption>
         A change moves down with <code>git add</code>, then <code>git commit</code>.{" "}
