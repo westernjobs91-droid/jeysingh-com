@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "About",
@@ -20,7 +21,16 @@ const path = [
 export default function About() {
   return (
     <div className="wrap">
-      <div className="page-head prose">
+      <div className="page-head prose about-head">
+        <Image
+          className="about-photo"
+          src="/jey-singh.jpg"
+          alt="Jey Singh, smiling, in a black jacket"
+          width={720}
+          height={899}
+          priority
+        />
+        <div>
         <h1>About</h1>
         <p className="lede">
           I&apos;m Jey Singh. I trained as an electrical and electronics engineer, spent
@@ -35,6 +45,7 @@ export default function About() {
           Right now I am writing the AZ-305 Field Guide, publishing a free guide every
           week, and running the products I have built.
         </p>
+        </div>
       </div>
 
       <section className="section" style={{ paddingTop: "1rem" }}>

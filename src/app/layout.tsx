@@ -8,15 +8,15 @@ import { Analytics } from "@vercel/analytics/next";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Jey Singh: cloud and AI builder, author of the AZ-104 and Git / GitHub study guides",
+    default: "Free AZ-104 and Git guides with hands-on labs | Jey Singh",
     template: "%s | Jey Singh",
   },
   description:
-    "Jey Singh builds cloud and AI products, writes practical study guides for Azure and Git / GitHub, and shares free study notes and labs.",
+    "Free AZ-104, GH-900 and Git guides in plain English: every command explained, real error fixes, practice questions and free hands-on labs, by author Jey Singh.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Jey Singh",
-    description: "Cloud and AI builder. Author of the AZ-104 Field Guide and the Git / GitHub Study Guide.",
+    title: "Free AZ-104 and Git guides with hands-on labs | Jey Singh",
+    description: "Every command explained, real error fixes, practice questions and free labs. By the author of the AZ-104 Field Guide and the Git / GitHub Study Guide.",
     url: site.url,
     siteName: "Jey Singh",
     type: "website",
@@ -32,11 +32,11 @@ const personLd = {
   "@type": "Person",
   name: "Jey Singh",
   url: site.url,
-  image: `${site.url}/og-site.jpg`,
+  image: `${site.url}/jey-singh.jpg`,
   jobTitle: "Founder, Western Jobs",
   description: "Cloud and AI builder, technical recruiter and author of the AZ-104 Field Guide and the Git / GitHub Study Guide.",
   address: { "@type": "PostalAddress", addressRegion: "ON", addressCountry: "CA" },
-  sameAs: [site.linkedin, "https://github.com/azureawscert-a11y"],
+  sameAs: [site.linkedin, "https://github.com/azureawscert-a11y", "https://dev.to/jeysingh"],
   knowsAbout: ["Microsoft Azure", "Git", "GitHub", "Cloud computing", "Technical recruiting"],
 };
 

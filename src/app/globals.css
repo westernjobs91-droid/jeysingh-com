@@ -361,3 +361,9 @@ details.answer summary { cursor: pointer; color: var(--purple); font-weight: 600
 
 /* keep commands in diagram captions on one line */
 figcaption code { white-space: nowrap; }
+
+/* About page: photo beside the intro */
+.about-head { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 3rem; align-items: center; }
+.about-head > div { grid-column: 1; grid-row: 1; }
+.about-photo { grid-column: 2; grid-row: 1; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border2); box-shadow: 0 30px 60px -30px #6d4bd680; }
+@media (max-width: 760px) { .about-head { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .about-head > div, .about-photo { grid-column: 1; grid-row: auto; } .about-photo { max-width: 200px; } }

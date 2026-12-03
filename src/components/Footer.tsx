@@ -36,6 +36,7 @@ export default function Footer() {
             <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
             <li><a href={site.linkedin}>LinkedIn</a></li>
             <li><Link href="/contact">All contact options</Link></li>
+            <li><Link href="/privacy">Privacy</Link></li>
           </ul>
         </div>
         <p className="legal">
