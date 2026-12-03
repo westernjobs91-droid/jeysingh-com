@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { articles, findArticle } from "@/lib/articles";
+import { site } from "@/lib/site";
 import OnThisPage from "@/components/OnThisPage";
 import Explain from "@/components/Explain";
 import Cmd from "@/components/Cmd";
@@ -139,6 +140,11 @@ export default function Article({ slug, lede, children }: { slug: string; lede: 
                 </div>
               </div>
             )}
+            <p className="report">
+              <strong>Found a mistake, or a step that did not work for you?</strong>{" "}
+              <a href={`mailto:${site.email}?subject=${encodeURIComponent(`Fix needed: ${a.title}`)}`}>Email me</a> with
+              what you ran and what you saw. I test and fix every report, and the page date changes when I do.
+            </p>
             <section className="related">
               <h2 style={{ marginTop: 0 }}>Read next</h2>
               <ul>

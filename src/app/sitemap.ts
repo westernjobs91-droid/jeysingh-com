@@ -4,7 +4,7 @@ import { articles } from "@/lib/articles";
 
 const paths = [
   "", "/books", "/books/az-104", "/books/git", "/portfolio", "/learn",
-  "/learn/cloud-migration", "/about", "/contact", "/roadmap",
+  "/learn/cloud-migration", "/learn/glossary", "/about", "/contact", "/roadmap",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
