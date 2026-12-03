@@ -13,6 +13,13 @@ export type ArticleMeta = {
 
 export const articles: ArticleMeta[] = [
   {
+    slug: "how-git-works",
+    title: "How Git works: files, staging and commits",
+    description:
+      "How Git thinks, in plain English: the three places a change lives, what a commit, a branch, HEAD and origin really are, with real output and one diagram.",
+    topic: "Git", book: "git", published: "2026-12-02", updated: "2026-12-02", minutes: 8,
+  },
+  {
     slug: "git-errors",
     title: "Git error messages and how to fix them",
     description:
