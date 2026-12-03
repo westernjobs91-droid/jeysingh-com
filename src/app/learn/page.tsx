@@ -9,14 +9,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/learn" },
 };
 
-const soon = [
-  { title: "AZ-104 practice quiz", desc: "A short set of original questions for each exam domain, with explained answers." },
-  { title: "Cloud computing foundations", desc: "Service models, deployment models and adoption strategy, in the same notes, cheat sheet and quiz format." },
-  { title: "Cloud solutions architecture", desc: "Design patterns and trade-offs on Azure, written while I prepare for AZ-305." },
-  { title: "Cloud-native development", desc: "Containers, APIs and serverless apps on Azure." },
-  { title: "Agentic AI notes", desc: "Reflection, tool use, planning and multi-agent patterns, with small working examples." },
-];
-
 export default function Learn() {
   return (
     <div className="wrap">
@@ -79,18 +71,6 @@ export default function Learn() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
-        <h2 style={{ marginBottom: "1.5rem" }}>Coming soon</h2>
-        <div className="grid-3">
-          {soon.map(s => (
-            <div key={s.title} className="card">
-              <span className="badge b-soon">Coming soon</span>
-              <h3>{s.title}</h3>
-              <p>{s.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }

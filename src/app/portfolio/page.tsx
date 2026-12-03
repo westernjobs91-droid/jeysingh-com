@@ -3,7 +3,7 @@ import { site, gitBook } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Portfolio",
-  description: "Products, repos and cloud projects by Jey Singh: the AZ-104 and Git lab repos, two published study guides, SnapBooks, Hirely and Azure work in progress.",
+  description: "Products, repos and cloud projects by Jey Singh: the AZ-104 and Git lab repos, two published study guides, SnapBooks and Hirely.",
   alternates: { canonical: "/portfolio" },
 };
 
@@ -46,19 +46,12 @@ const shipped = [
   },
 ];
 
-const building = [
-  { title: "BookHaven Online", status: "In progress", cls: "b-prog", desc: "An Azure architecture case study for an online bookstore: which services I chose and why.", tags: ["Azure", "Architecture"] },
-  { title: "Azure SQL security deep-dive", status: "In progress", cls: "b-prog", desc: "Azure SQL Database with Key Vault, RBAC and Always Encrypted, written up as a lab.", tags: ["Azure SQL", "Key Vault", "RBAC"] },
-  { title: "Infrastructure as code repo", status: "Planned", cls: "b-soon", desc: "Bicep and Terraform for a VNet, VM, storage account and Key Vault, deployed by a GitHub Actions pipeline.", tags: ["Bicep", "Terraform", "GitHub Actions"] },
-  { title: "Agentic research system on Azure", status: "Planned", cls: "b-soon", desc: "A multi-agent research workflow with LangGraph and Claude, deployed on Azure with an evaluation suite.", tags: ["LangGraph", "Claude", "Azure"] },
-];
-
 export default function Portfolio() {
   return (
     <div className="wrap">
       <div className="page-head">
         <h1>Portfolio</h1>
-        <p className="lede">Finished work first. Everything in the top section is live, and you can open it and check it yourself.</p>
+        <p className="lede">Finished, live work only. You can open every one of these and check it yourself.</p>
       </div>
 
       <div className="grid-2">
@@ -73,20 +66,6 @@ export default function Portfolio() {
         ))}
       </div>
 
-      <section className="section">
-        <h2 style={{ marginBottom: "0.6rem" }}>Cloud projects in progress</h2>
-        <p className="note" style={{ marginBottom: "1.5rem" }}>These are not finished. Each one gets a write-up and a repo link here when it is.</p>
-        <div className="grid-2">
-          {building.map(p => (
-            <div key={p.title} className="card">
-              <span className={`badge ${p.cls}`}>{p.status}</span>
-              <h3>{p.title}</h3>
-              <p>{p.desc}</p>
-              <div className="tags">{p.tags.map(t => <span key={t} className="tag">{t}</span>)}</div>
-            </div>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }

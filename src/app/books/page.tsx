@@ -54,19 +54,6 @@ export default function Books() {
         </div>
       </div>
 
-      <section className="section">
-        <h2 style={{ marginBottom: "1.5rem" }}>In the works</h2>
-        <div className="grid-2">
-          <div className="card">
-            <span className="badge b-soon">Coming soon</span>
-            <h3>AZ-305: The Azure Solutions Architect Field Guide</h3>
-            <p>The next step after AZ-104: how to design Azure solutions and explain the trade-offs. In progress.</p>
-          </div>
-        </div>
-        <p className="note" style={{ marginTop: "1.5rem" }}>
-          Want to hear when these are out? <Link href="/contact">Send me a message</Link>.
-        </p>
-      </section>
     </div>
   );
 }

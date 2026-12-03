@@ -20,6 +20,9 @@ export default function ErrorGuides({ current }: { current: string }) {
           </li>
         ))}
       </ul>
+      <p>
+        Not on the list? See <Link href="/learn/git-errors">all common Git error messages in one place</Link>.
+      </p>
     </>
   );
 }

@@ -32,8 +32,8 @@ export default function About() {
           it on something real, then write it down in plain language for the next person.
         </p>
         <p>
-          Right now I am finishing a cloud program at Algonquin College, preparing for
-          the AZ-104 exam, and running the products I have built.
+          Right now I am finishing a cloud program at Algonquin College, writing the
+          AZ-305 Field Guide, and running the products I have built.
         </p>
       </div>
 
@@ -55,10 +55,8 @@ export default function About() {
         <div className="grid-2">
           <div className="card"><span className="badge b-live">Earned, July 2026</span><h3>Agentic AI</h3><p>DeepLearning.AI, taught by Andrew Ng. Reflection, tool use, planning and multi-agent collaboration.</p></div>
           <div className="card"><span className="badge b-live">Earned, July 2026</span><h3>Programming for Everybody (Python)</h3><p>University of Michigan, on Coursera.</p></div>
-          <div className="card"><span className="badge b-prog">Preparing now</span><h3>AZ-104: Azure Administrator Associate</h3><p>Microsoft. I am studying for this exam with my own field guide and labs.</p></div>
+          <div className="card"><span className="badge b-prog">Next exam</span><h3>AZ-104: Azure Administrator Associate</h3><p>Microsoft. I wrote the AZ-104 Field Guide and its 12 tested labs. Sitting the exam is my next step.</p></div>
           <div className="card"><span className="badge b-prog">In progress</span><h3>Cloud Development and Operations</h3><p>Algonquin College graduate certificate, finishing December 2026.</p></div>
-          <div className="card"><span className="badge b-soon">Planned next</span><h3>AZ-305: Azure Solutions Architect Expert</h3><p>Microsoft. After AZ-104.</p></div>
-          <div className="card"><span className="badge b-soon">Planned</span><h3>Claude Certified Architect, Foundations</h3><p>Anthropic.</p></div>
         </div>
       </section>
 

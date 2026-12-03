@@ -13,6 +13,13 @@ export type ArticleMeta = {
 
 export const articles: ArticleMeta[] = [
   {
+    slug: "git-errors",
+    title: "Git error messages and how to fix them",
+    description:
+      "Every common Git error in one place: not a git repository, merge conflict, local changes would be overwritten, fetch first and more, with the fix for each.",
+    topic: "Git", book: "git", published: "2026-12-02", updated: "2026-12-02", minutes: 7,
+  },
+  {
     slug: "git-push-rejected-fetch-first",
     title: "Fix \"! [rejected] main -> main (fetch first)\"",
     description:

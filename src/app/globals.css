@@ -237,3 +237,8 @@ a.card:hover { border-color: var(--purple); }
 .callout p:last-child { margin-bottom: 0; }
 .related { margin-top: 3rem; }
 .related ul { list-style: none; padding: 0; }
+
+/* error list on /learn/git-errors: long messages wrap on phones */
+.errlist { padding-left: 1.1rem; }
+.errlist li { margin-bottom: 0.9rem; }
+.errlist code { white-space: normal; overflow-wrap: anywhere; }
