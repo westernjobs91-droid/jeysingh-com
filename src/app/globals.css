@@ -144,12 +144,14 @@ code, .mono { font-family: var(--mono); }
 .tok code { font-size: 0.98rem; font-weight: 600; padding: 0.4rem 0.65rem; border-radius: 8px; color: #0b0820; white-space: nowrap; }
 .tok small { font-size: 0.78rem; color: var(--muted); border-top: 2px solid currentColor; padding-top: 0.25rem; line-height: 1.25; }
 .tok small em { font-style: normal; color: var(--body); }
-.t-tool code { background: #cbd5e1; } .t-tool small { color: #cbd5e1; }
-.t-what code { background: #a78bfa; } .t-what small { color: #a78bfa; }
-.t-act code { background: #ff8a4c; } .t-act small { color: #ff8a4c; }
-.t-flag code { background: #60a5fa; } .t-flag small { color: #60a5fa; }
-.t-val code { background: #1c1c33; color: #f1eefb; border: 1px solid #352a55; } .t-val small { color: #7f7ca0; }
-.term { --text: #f1eefb; --body: #c3c0dc; --muted: #9d9aba; --border: #221c38; --border2: #352a55; --purple: #a78bfa; }
+/* .term prefix: these must beat ".prose code", which would otherwise repaint the chips on guide pages */
+.term .tok code { color: #0b0820; border: 0; font-size: 0.98rem; padding: 0.4rem 0.65rem; border-radius: 8px; }
+.term .t-tool code { background: #cbd5e1; } .term .t-tool small { color: #cbd5e1; }
+.term .t-what code { background: #a78bfa; } .term .t-what small { color: #a78bfa; }
+.term .t-act code { background: #ff8a4c; } .term .t-act small { color: #ff8a4c; }
+.term .t-flag code { background: #60a5fa; } .term .t-flag small { color: #60a5fa; }
+.term .t-val code { background: #1c1c33; color: #f1eefb; border: 1px solid #352a55; } .term .t-val small { color: #7f7ca0; }
+.term { --text: #f1eefb; --body: #c3c0dc; --muted: #9d9aba; --border: #221c38; --border2: #352a55; --purple: #a78bfa; --blue: #60a5fa; --orange: #ff8a4c; --green: #4ade80; }
 @keyframes tokin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .say { font-size: 0.95rem; color: var(--body); border-left: 2px solid var(--border2); padding-left: 0.85rem; margin-bottom: 1.1rem; }
 .out { font: 0.82rem/1.6 var(--mono); color: #8f8cb0; white-space: pre; overflow-x: auto; }
