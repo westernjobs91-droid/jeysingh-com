@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Article, { articleMetadata } from "@/components/Article";
 import Explain from "@/components/Explain";
+import StorageCopies from "@/components/StorageCopies";
 
 const slug = "azure-storage-redundancy";
 export const metadata = articleMetadata(slug);
@@ -25,6 +26,7 @@ export default function Page() {
         Add <code>RA-</code> in front (<code>RA-GRS</code>, <code>RA-GZRS</code>) and you can also <strong>read</strong> from
         the second region at any time, without waiting for a failover.
       </p>
+      <StorageCopies />
 
       <h2>A few words first</h2>
       <ul>
