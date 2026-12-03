@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { articles, findArticle } from "@/lib/articles";
 
 const SITE = "https://www.jeysingh.com";
@@ -40,6 +41,32 @@ export function articleMetadata(slug: string): Metadata {
   };
 }
 
+// Plain text of a heading, for its anchor id and the "On this page" list.
+function textOf(n: ReactNode): string {
+  if (typeof n === "string" || typeof n === "number") return String(n);
+  if (Array.isArray(n)) return n.map(textOf).join("");
+  if (isValidElement(n)) return textOf((n.props as { children?: ReactNode }).children);
+  return "";
+}
+const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+
+// Give every top-level h2 an id, and collect them for the "On this page" list.
+function withAnchors(children: ReactNode) {
+  const toc: { id: string; text: string }[] = [];
+  const used = new Set<string>();
+  const out = Children.map(children, c => {
+    if (!isValidElement(c) || c.type !== "h2") return c;
+    const el = c as ReactElement<{ id?: string; children?: ReactNode }>;
+    const text = textOf(el.props.children).trim();
+    let id = el.props.id || slugify(text) || "section";
+    while (used.has(id)) id += "-2";
+    used.add(id);
+    toc.push({ id, text });
+    return cloneElement(el, { id });
+  });
+  return { out, toc };
+}
+
 const fmt = (d: string) =>
   new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -50,6 +77,7 @@ export default function Article({ slug, lede, children }: { slug: string; lede: 
     ...articles.filter(x => x.slug !== slug && x.book === a.book),
     ...articles.filter(x => x.slug !== slug && x.book !== a.book),
   ].slice(0, 3);
+  const { out: body, toc } = withAnchors(children);
   const ld = [
     {
       "@context": "https://schema.org",
@@ -85,7 +113,15 @@ export default function Article({ slug, lede, children }: { slug: string; lede: 
             By <Link href="/about">Jey Singh</Link> · Updated <time dateTime={a.updated}>{fmt(a.updated)}</time> · {a.minutes} min read
           </p>
         </div>
-        {children}
+        {toc.length >= 4 && (
+          <nav className="onpage" aria-label="On this page">
+            <p>On this page</p>
+            <ol>
+              {toc.map(t => <li key={t.id}><a href={`#${t.id}`}>{t.text}</a></li>)}
+            </ol>
+          </nav>
+        )}
+        {body}
         {book && (
           <div className="card" style={{ margin: "3rem 0 0" }}>
             <span className="badge b-live">From the book</span>

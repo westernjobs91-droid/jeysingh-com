@@ -233,16 +233,16 @@ export default function CloudMigrationPage() {
   return (
     <div style={{ maxWidth: "900px", margin: "0 auto", padding: "4rem 2rem" }}>
       <div style={{ marginBottom: "2rem" }}>
-        <Link href="/learn" style={{ fontSize: "13px", color: "#9d9aba", textDecoration: "none" }}>Learn</Link>
-        <span style={{ color: "#6f6c8c", margin: "0 8px" }}>/</span>
-        <span style={{ fontSize: "13px", color: "#c3c0dc" }}>Cloud Migration</span>
+        <Link href="/learn" style={{ fontSize: "13px", color: "var(--muted)", textDecoration: "none" }}>Learn</Link>
+        <span style={{ color: "var(--muted)", margin: "0 8px" }}>/</span>
+        <span style={{ fontSize: "13px", color: "var(--body)" }}>Cloud Migration</span>
       </div>
 
       <div className="pill" style={{ marginBottom: "1.5rem" }}>6 modules</div>
       <h1 style={{ fontSize: "36px", fontWeight: 800, letterSpacing: "-0.03em", marginBottom: "1rem" }}>
         <span className="grad-text">Cloud Migration</span>
       </h1>
-      <p style={{ fontSize: "15px", color: "#b0adc9", marginBottom: "3rem", maxWidth: "580px", lineHeight: 1.7 }}>
+      <p style={{ fontSize: "15px", color: "var(--body)", marginBottom: "3rem", maxWidth: "580px", lineHeight: 1.7 }}>
         Study notes covering cloud fundamentals, migration strategy, Azure App Service, and PaaS databases.
         Each module has notes, a cheat sheet, and a quiz with exam-style questions.
       </p>
@@ -263,14 +263,14 @@ export default function CloudMigrationPage() {
                 <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
                   <span style={{
                     fontSize: "11px", fontWeight: 700, fontFamily: "monospace",
-                    color: "#a78bfa", background: "#2a1f50",
+                    color: "var(--purple)", background: "var(--purple-deep)",
                     border: "1px solid #8b5cf630", padding: "3px 8px", borderRadius: "6px",
                   }}>
                     {String(mod.id).padStart(2, "0")}
                   </span>
                   <div>
-                    <div style={{ fontSize: "15px", fontWeight: 600, color: "#eeeaf8" }}>{mod.title}</div>
-                    <div style={{ fontSize: "12px", color: "#9d9aba", marginTop: "2px" }}>
+                    <div style={{ fontSize: "15px", fontWeight: 600, color: "var(--text)" }}>{mod.title}</div>
+                    <div style={{ fontSize: "12px", color: "var(--muted)", marginTop: "2px" }}>
                       {mod.topics.join(" · ")}
                     </div>
                   </div>
@@ -279,15 +279,15 @@ export default function CloudMigrationPage() {
                   {score && (
                     <span style={{
                       fontSize: "11px", padding: "2px 10px", borderRadius: "10px",
-                      background: score.correct === score.total ? "#1d9e7515" : "#2a1f50",
-                      color: score.correct === score.total ? "#34d399" : "#a78bfa",
-                      border: `1px solid ${score.correct === score.total ? "#34d39930" : "#3d2f6e"}`,
+                      background: score.correct === score.total ? "#1d9e7515" : "var(--purple-deep)",
+                      color: score.correct === score.total ? "var(--green)" : "var(--purple)",
+                      border: `1px solid ${score.correct === score.total ? "#34d39930" : "var(--border2)"}`,
                     }}>
                       {score.correct}/{score.total} quiz
                     </span>
                   )}
                   <span style={{
-                    color: "#9d9aba", fontSize: "14px",
+                    color: "var(--muted)", fontSize: "14px",
                     transform: expanded === mod.id ? "rotate(180deg)" : "none",
                     transition: "transform 0.2s", display: "inline-block",
                   }}>v</span>
@@ -301,7 +301,7 @@ export default function CloudMigrationPage() {
                       <button key={tab} onClick={() => setTab(mod.id, tab)} style={{
                         padding: "10px 20px", background: "none", border: "none",
                         borderBottom: getTab(mod.id) === tab ? "2px solid #8b5cf6" : "2px solid transparent",
-                        color: getTab(mod.id) === tab ? "#a78bfa" : "#9d9aba",
+                        color: getTab(mod.id) === tab ? "var(--purple)" : "var(--muted)",
                         fontSize: "13px", fontWeight: getTab(mod.id) === tab ? 500 : 400,
                         cursor: "pointer",
                       }}>
@@ -317,7 +317,7 @@ export default function CloudMigrationPage() {
                           {mod.topics.map(t => <span key={t} className="tag">{t}</span>)}
                         </div>
                         {mod.notes.split("\n\n").map((para, i) => (
-                          <p key={i} style={{ fontSize: "14px", color: "#c3c0dc", lineHeight: 1.85, marginBottom: "1rem" }}>
+                          <p key={i} style={{ fontSize: "14px", color: "var(--body)", lineHeight: 1.85, marginBottom: "1rem" }}>
                             {para}
                           </p>
                         ))}
@@ -332,10 +332,10 @@ export default function CloudMigrationPage() {
                             gap: "16px", padding: "10px 14px",
                             background: "#a78bfa05", borderRadius: "8px",
                           }}>
-                            <span style={{ fontSize: "12px", fontWeight: 600, color: "#a78bfa", fontFamily: "monospace" }}>
+                            <span style={{ fontSize: "12px", fontWeight: 600, color: "var(--purple)", fontFamily: "monospace" }}>
                               {item.term}
                             </span>
-                            <span style={{ fontSize: "13px", color: "#c3c0dc", lineHeight: 1.6 }}>{item.def}</span>
+                            <span style={{ fontSize: "13px", color: "var(--body)", lineHeight: 1.6 }}>{item.def}</span>
                           </div>
                         ))}
                       </div>
@@ -348,15 +348,15 @@ export default function CloudMigrationPage() {
                           const answered = selected !== undefined;
                           return (
                             <div key={qi}>
-                              <p style={{ fontSize: "14px", fontWeight: 500, color: "#eeeaf8", marginBottom: "10px" }}>
-                                <span style={{ color: "#a78bfa", marginRight: "6px" }}>Q{qi + 1}.</span>{q.q}
+                              <p style={{ fontSize: "14px", fontWeight: 500, color: "var(--text)", marginBottom: "10px" }}>
+                                <span style={{ color: "var(--purple)", marginRight: "6px" }}>Q{qi + 1}.</span>{q.q}
                               </p>
                               <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                                 {q.options.map((opt, oi) => {
-                                  let bg = "#ffffff08", border = "1px solid #352a55", color = "#c3c0dc";
+                                  let bg = "var(--surface)", border = "1px solid var(--border2)", color = "var(--body)";
                                   if (answered) {
-                                    if (oi === q.correct) { bg = "#2a1f50"; border = "1px solid #8b5cf650"; color = "#a78bfa"; }
-                                    else if (oi === selected) { bg = "#1a0505"; border = "1px solid #ef444450"; color = "#f87171"; }
+                                    if (oi === q.correct) { bg = "var(--purple-deep)"; border = "1px solid #8b5cf650"; color = "var(--purple)"; }
+                                    else if (oi === selected) { bg = "#f8717114"; border = "1px solid #ef444450"; color = "#f87171"; }
                                   }
                                   return (
                                     <button key={oi} onClick={() => !answered && answer(mod.id, qi, oi)} style={{
@@ -375,7 +375,7 @@ export default function CloudMigrationPage() {
                                 <div style={{
                                   marginTop: "10px", padding: "10px 14px",
                                   background: "#a78bfa05", borderRadius: "8px",
-                                  fontSize: "13px", color: "#b0adc9", lineHeight: 1.6,
+                                  fontSize: "13px", color: "var(--body)", lineHeight: 1.6,
                                   borderLeft: "2px solid #a78bfa",
                                 }}>
                                   {q.exp}

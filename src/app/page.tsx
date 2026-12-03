@@ -48,8 +48,8 @@ export default function Home() {
               one command at a time.
             </p>
             <div className="btn-row" style={{ marginTop: "2rem" }}>
-              <Link href="/books" className="btn btn-primary">See my books</Link>
-              <Link href="/portfolio" className="btn btn-ghost">View my work</Link>
+              <Link href="/learn" className="btn btn-primary">Start learning free</Link>
+              <Link href="/books" className="btn btn-ghost">See my books</Link>
             </div>
           </div>
           <CommandAnatomy />
@@ -59,11 +59,40 @@ export default function Home() {
       <div className="wrap">
         <div className="facts">
           <div><strong>Author</strong><span>AZ-104 Field Guide (264 pages) and Git / GitHub Study Guide (151 pages)</span></div>
-          <div><strong>Cloud Development and Operations</strong><span>Algonquin College, finishing December 2026</span></div>
+          <div><strong>Cloud Development and Operations</strong><span>Ontario College Graduate Certificate, Algonquin College</span></div>
           <div><strong>Electrical and Electronics Engineer</strong><span>B.Eng, plus Wireless Telecommunications at Humber College</span></div>
           <div><strong>Founder</strong><span>Western Jobs, SnapBooks and Hirely</span></div>
         </div>
       </div>
+
+      <section className="section" style={{ paddingBottom: 0 }}>
+        <div className="wrap">
+          <div className="section-head">
+            <h2>Learn for free</h2>
+            <Link href="/learn">All free guides</Link>
+          </div>
+          <div className="grid-3">
+            <Link href="/learn/how-git-works" className="card">
+              <span className="badge b-live">Start here: Git</span>
+              <h3>How Git works</h3>
+              <p>The three places a change lives, commits, branches and HEAD, with one diagram. Then the free practice drill.</p>
+              <span className="foot">Read the guide</span>
+            </Link>
+            <Link href="/learn/read-azure-cli" className="card">
+              <span className="badge b-live">Start here: Azure</span>
+              <h3>How to read any Azure CLI command</h3>
+              <p>The one sentence pattern behind every <code>az</code> command, with the PowerShell version beside it.</p>
+              <span className="foot">Read the guide</span>
+            </Link>
+            <Link href="/learn/git-errors" className="card">
+              <span className="badge b-prog">Stuck right now?</span>
+              <h3>Git error messages and how to fix them</h3>
+              <p>Find the exact message you see, learn what it means, and get the safe fix, explained word by word.</p>
+              <span className="foot">Find your error</span>
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <section className="section">
         <div className="wrap">
@@ -132,39 +161,13 @@ export default function Home() {
       </section>
 
       <section className="section" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <div className="section-head">
-            <h2>Learn for free</h2>
-            <Link href="/learn">Everything in Learn</Link>
-          </div>
-          <div className="grid-3">
-            <Link href="/learn/read-azure-cli" className="card">
-              <h3>How to read any Azure CLI command</h3>
-              <p>The one sentence pattern behind every <code>az</code> command, with the PowerShell version beside it.</p>
-              <span className="foot">Read the lesson</span>
-            </Link>
-            <Link href="/books/az-104#sample" className="card">
-              <h3>AZ-104 sample chapter</h3>
-              <p>22 pages from the book: the command grammar chapter and the first workplace lab.</p>
-              <span className="foot">Get the free sample</span>
-            </Link>
-            <Link href="/books/git#sample" className="card">
-              <h3>Git / GitHub sample</h3>
-              <p>18 pages from the book: Start Here, the drills page and the troubleshooting chapter.</p>
-              <span className="foot">Get the free sample</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap grid-2" style={{ alignItems: "center" }}>
           <div>
             <h2>Recruiter by trade, engineer by training</h2>
             <p style={{ marginTop: "1rem", maxWidth: "58ch" }}>
               I have read resumes and run interviews for years, so I know what gets a
-              cloud candidate hired. Now I am on the other side of the table, learning
-              the work properly and writing down what helps.
+              cloud candidate hired. I build on Azure myself, and I write down exactly
+              what the job uses, so you can learn it faster.
             </p>
           </div>
           <div className="btn-row">
