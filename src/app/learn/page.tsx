@@ -21,6 +21,7 @@ const paths = [
       { title: "git revert vs reset vs restore", href: "/learn/git-reset-vs-revert-vs-restore", what: "Undo anything, safely." },
       { title: "Three more drills", href: "https://github.com/azureawscert-a11y/git-github-labs", what: "Conflicts, cleaning up commits, the wrong branch." },
       { title: "GH-900 study plan", href: "/learn/gh-900-study-plan", what: "Turn it into the GitHub Foundations certification." },
+      { title: "GH-900 practice questions", href: "/learn/gh-900-practice-questions", what: "10 free questions with every answer explained. 12 min." },
     ],
   },
   {
@@ -32,6 +33,7 @@ const paths = [
       { title: "AZ-104 domain map", href: "/learn/az-104-study-map", what: "What the exam covers, and which lab covers it." },
       { title: "12 free AZ-104 hands-on labs", href: "/learn/free-az-104-labs", what: "Set up a budget alert, then work through the labs." },
       { title: "Azure storage redundancy", href: "/learn/azure-storage-redundancy", what: "LRS, ZRS, GRS and GZRS, with a diagram." },
+      { title: "AZ-104 practice questions", href: "/learn/az-104-practice-questions", what: "10 workplace scenarios, every answer explained, each linked to a lab. 15 min." },
       { title: "Free sample of the AZ-104 Field Guide", href: az104.sample, what: "22 pages: the command grammar chapter and lab 01." },
     ],
   },
@@ -69,6 +71,18 @@ export default function Learn() {
 
       <h2 style={{ margin: "3rem 0 1.5rem" }}>Free samples, notes and labs</h2>
       <div className="grid-2">
+        <Link href="/learn/glossary" className="card">
+          <span className="badge b-live">Reference</span>
+          <h3>Git and Azure glossary</h3>
+          <p>Every word beginners trip over, from HEAD and rebase to SKU and ZRS, in one or two plain sentences.</p>
+          <span className="foot">Open the glossary</span>
+        </Link>
+        <a href="/feed.xml" className="card">
+          <span className="badge b-prog">New every week</span>
+          <h3>Get new guides by RSS</h3>
+          <p>Add this feed to any RSS reader, such as Feedly or Inoreader, and each new free guide shows up there.</p>
+          <span className="foot">Open the RSS feed</span>
+        </a>
         <Link href="/learn/read-azure-cli" className="card">
           <span className="badge b-live">Lesson</span>
           <h3>How to read any Azure CLI command</h3>

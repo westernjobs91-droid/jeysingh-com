@@ -13,6 +13,20 @@ export type ArticleMeta = {
 
 export const articles: ArticleMeta[] = [
   {
+    slug: "gh-900-practice-questions",
+    title: "GH-900 practice questions: 10 free questions with answers",
+    description:
+      "Ten free GitHub Foundations (GH-900) practice questions across all seven domains, each with the answer explained and why the other options are wrong.",
+    topic: "GH-900", book: "git", published: "2026-12-02", updated: "2026-12-02", minutes: 12,
+  },
+  {
+    slug: "az-104-practice-questions",
+    title: "AZ-104 practice questions: 10 free questions with answers",
+    description:
+      "Ten free AZ-104 practice questions as workplace scenarios across all five domains: RBAC, Policy, storage, VMs, NSGs, peering and alerts, with answers explained.",
+    topic: "AZ-104", book: "az104", published: "2026-12-02", updated: "2026-12-02", minutes: 15,
+  },
+  {
     slug: "how-git-works",
     title: "How Git works: files, staging and commits",
     description:
@@ -42,9 +56,9 @@ export const articles: ArticleMeta[] = [
   },
   {
     slug: "git-push-rejected-fetch-first",
-    title: "Fix \"! [rejected] main -> main (fetch first)\"",
+    title: "Fix git push rejected: \"main -> main (fetch first)\"",
     description:
-      "git push rejected? GitHub has commits you don't. See what changed, run git pull --rebase, then push. Why plain git pull now fails, and the conflict fix.",
+      "git push rejected with ! [rejected] main -> main (fetch first)? GitHub has commits you don't. Run git pull --rebase, then push. Why plain git pull fails.",
     topic: "Git", book: "git", published: "2026-11-16", updated: "2026-12-02", minutes: 7,
   },
   {
@@ -98,9 +112,9 @@ export const articles: ArticleMeta[] = [
   },
   {
     slug: "git-permission-denied-403",
-    title: "Fix \"Permission to OWNER/REPO.git denied\" (403) on GitHub",
+    title: "Fix git push \"Permission denied\" (403) on GitHub",
     description:
-      "Why git push says Permission to OWNER/REPO.git denied to USER with a 403, how to check which account Git used, and how to switch to the right one.",
+      "git push says Permission to OWNER/REPO.git denied and The requested URL returned error: 403? Git used the wrong GitHub account. Check it, then switch.",
     topic: "Git", book: "git", published: "2026-11-24", updated: "2026-12-02", minutes: 7,
   },
   {

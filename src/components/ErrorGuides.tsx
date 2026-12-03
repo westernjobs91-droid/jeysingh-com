@@ -3,9 +3,9 @@
 import Link from "next/link";
 
 const guides = [
-  { slug: "git-push-rejected-fetch-first", error: "! [rejected] main -> main (fetch first)", means: "GitHub has commits you don't." },
+  { slug: "git-push-rejected-fetch-first", error: "! [rejected] main -> main (fetch first)", means: "git push rejected because GitHub has commits you don't." },
   { slug: "git-permission-denied-publickey", error: "Permission denied (publickey)", means: "GitHub can't tell who you are over SSH." },
-  { slug: "git-permission-denied-403", error: "Permission to OWNER/REPO.git denied (403)", means: "Signed in as the wrong account, or no write access." },
+  { slug: "git-permission-denied-403", error: "Permission to OWNER/REPO.git denied (403)", means: "git push permission denied: signed in as the wrong account, or no write access." },
   { slug: "git-head-detached", error: "HEAD detached at abc1234", means: "You are on a commit, not a branch." },
 ];
 

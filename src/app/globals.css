@@ -333,3 +333,24 @@ details.answer summary { cursor: pointer; color: var(--purple); font-weight: 600
 .path-steps { list-style: decimal; padding-left: 1.3rem; margin: 0.4rem 0 0; }
 .path-steps li { margin-bottom: 0.7rem; }
 .path-steps li span { display: block; color: var(--muted); font-size: 0.92rem; }
+
+/* "Found a mistake?" line at the end of every guide */
+.report { margin: 2.5rem 0 0; padding: 0.9rem 1.1rem; border: 1px solid var(--border); border-left: 4px solid var(--green); border-radius: 10px; background: var(--surface); font-size: 0.95rem; max-width: 68ch; }
+
+/* practice questions */
+.pq { margin: 0 0 2rem; }
+.pq h3 { font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--mono); font-weight: 600; margin: 0 0 0.4rem; }
+.pq > p { color: var(--text); font-weight: 500; }
+.prose .pq-options, .pq-options { list-style: none; padding: 0; margin: 0 0 0.9rem; max-width: 68ch; }
+.pq-options li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; padding: 0.55rem 0.8rem; border: 1px solid var(--border); border-radius: 10px; margin: 0 0 0.45rem; background: var(--bg2); }
+.pq-letter { font: 600 0.9rem var(--mono); color: var(--purple); }
+.pq details.answer { max-width: 68ch; }
+.pq details.answer p { margin: 0.7rem 0 0; }
+
+/* glossary */
+.gloss { margin: 0 0 1rem; max-width: 68ch; }
+.gloss dt { font-weight: 700; color: var(--text); margin-top: 1.2rem; scroll-margin-top: 84px; }
+.gloss dd { margin: 0.25rem 0 0; }
+.gloss dd .note { display: block; margin-top: 0.2rem; }
+.az-index { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
+.az-index a { font: 600 0.85rem var(--mono); padding: 0.2rem 0.55rem; border: 1px solid var(--border2); border-radius: 6px; text-decoration: none; }
