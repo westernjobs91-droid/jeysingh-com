@@ -13,6 +13,13 @@ export type ArticleMeta = {
 
 export const articles: ArticleMeta[] = [
   {
+    slug: "az-104-study-map",
+    title: "AZ-104 domain map: free labs and guides",
+    description:
+      "The five AZ-104 exam domains and their weights, which free labs and guides cover each skill area, and what to study elsewhere. Checked on Microsoft Learn.",
+    topic: "AZ-104", book: "az104", published: "2026-12-02", updated: "2026-12-02", minutes: 6,
+  },
+  {
     slug: "how-git-works",
     title: "How Git works: files, staging and commits",
     description:
