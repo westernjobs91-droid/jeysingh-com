@@ -34,7 +34,7 @@ const personLd = {
   url: site.url,
   image: `${site.url}/jey-singh.jpg`,
   jobTitle: "Founder, Western Jobs",
-  description: "Cloud and AI builder, technical recruiter and author of the AZ-104 Field Guide and the Git / GitHub Study Guide.",
+  description: "Cloud builder, technical recruiter and author of the AZ-104 Field Guide and the Git / GitHub Study Guide.",
   address: { "@type": "PostalAddress", addressRegion: "ON", addressCountry: "CA" },
   sameAs: [site.linkedin, "https://github.com/azureawscert-a11y", "https://dev.to/jeysingh"],
   knowsAbout: ["Microsoft Azure", "Git", "GitHub", "Cloud computing", "Technical recruiting"],

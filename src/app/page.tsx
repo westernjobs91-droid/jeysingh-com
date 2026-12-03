@@ -41,11 +41,11 @@ export default function Home() {
         <div className="wrap hero-grid">
           <div>
             <span className="status"><i aria-hidden="true" />A new free Git or Azure guide every week</span>
-            <h1>I build on Azure and write the guide I wanted when I started.</h1>
+            <h1>Free AZ-104 and Git guides, with labs you can run.</h1>
             <p className="lede">
-              I&apos;m Jey Singh: electrical engineer, technical recruiter and cloud builder.
-              I ship cloud and AI products, and I teach Azure and Git the way the job uses them,
-              one command at a time.
+              I build on Azure and write the guide I wanted when I started. I&apos;m Jey Singh:
+              electrical engineer, technical recruiter and cloud builder, and I teach Azure and
+              Git the way the job uses them, one command at a time.
             </p>
             <div className="btn-row" style={{ marginTop: "2rem" }}>
               <Link href="/learn" className="btn btn-primary">Start learning free</Link>

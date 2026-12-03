@@ -4,7 +4,7 @@ import { az104, gitBook, site } from "@/lib/site";
 import { articles } from "@/lib/articles";
 
 export const metadata: Metadata = {
-  title: "Learn cloud and AI for free",
+  title: "Learn Azure and Git for free",
   description: "Free Azure and Git lessons, study notes with quizzes, sample chapters and hands-on labs from Jey Singh.",
   alternates: { canonical: "/learn" },
 };

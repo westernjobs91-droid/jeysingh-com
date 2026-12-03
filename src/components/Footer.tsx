@@ -8,7 +8,7 @@ export default function Footer() {
         <div>
           <h3>Jey Singh</h3>
           <p>
-            Cloud and AI builder, recruiter and author. Based in the Greater Toronto Area, Ontario.
+            Cloud builder, technical recruiter and author of Azure and Git study guides. Based in the Greater Toronto Area, Ontario.
           </p>
         </div>
         <div>

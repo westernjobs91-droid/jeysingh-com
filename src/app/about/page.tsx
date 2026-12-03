@@ -25,13 +25,13 @@ export default function About() {
         <Image
           className="about-photo"
           src="/jey-singh.jpg"
-          alt="Jey Singh, smiling, in a black jacket"
+          alt="Jey Singh"
           width={720}
           height={899}
           priority
         />
         <div>
-        <h1>About</h1>
+        <h1>About Jey Singh</h1>
         <p className="lede">
           I&apos;m Jey Singh. I trained as an electrical and electronics engineer, spent
           years hiring technical people, and now build in the cloud myself.
