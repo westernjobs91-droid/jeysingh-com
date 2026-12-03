@@ -9,6 +9,34 @@ export const metadata: Metadata = {
   alternates: { canonical: "/learn" },
 };
 
+const paths = [
+  {
+    name: "Git and GitHub, from zero",
+    badge: "Git path",
+    goal: "From your first commit to fixing real errors and working like a team.",
+    steps: [
+      { title: "How Git works", href: "/learn/how-git-works", what: "The three places a change lives, commits, branches and HEAD. 8 min." },
+      { title: "Free Git practice drill", href: "/learn/git-practice-drill", what: "Do it with your own hands, with a PASS or FAIL checker. 30 min." },
+      { title: "Git error messages and how to fix them", href: "/learn/git-errors", what: "Keep this open while you work." },
+      { title: "git revert vs reset vs restore", href: "/learn/git-reset-vs-revert-vs-restore", what: "Undo anything, safely." },
+      { title: "Three more drills", href: "https://github.com/azureawscert-a11y/git-github-labs", what: "Conflicts, cleaning up commits, the wrong branch." },
+      { title: "GH-900 study plan", href: "/learn/gh-900-study-plan", what: "Turn it into the GitHub Foundations certification." },
+    ],
+  },
+  {
+    name: "Azure Administrator (AZ-104)",
+    badge: "AZ-104 path",
+    goal: "From reading your first az command to hands-on labs in every exam domain.",
+    steps: [
+      { title: "How to read any Azure CLI command", href: "/learn/read-azure-cli", what: "The one sentence pattern behind every az command." },
+      { title: "AZ-104 domain map", href: "/learn/az-104-study-map", what: "What the exam covers, and which lab covers it." },
+      { title: "12 free AZ-104 hands-on labs", href: "/learn/free-az-104-labs", what: "Set up a budget alert, then work through the labs." },
+      { title: "Azure storage redundancy", href: "/learn/azure-storage-redundancy", what: "LRS, ZRS, GRS and GZRS, with a diagram." },
+      { title: "Free sample of the AZ-104 Field Guide", href: az104.sample, what: "22 pages: the command grammar chapter and lab 01." },
+    ],
+  },
+];
+
 export default function Learn() {
   return (
     <div className="wrap">
@@ -17,7 +45,29 @@ export default function Learn() {
         <p className="lede">Free lessons, notes and labs. Everything here is written in my own words, in plain English.</p>
       </div>
 
-      <h2 style={{ marginBottom: "1.5rem" }}>Start here</h2>
+      <h2 style={{ marginBottom: "0.6rem" }}>Start here: two learning paths</h2>
+      <p className="note" style={{ marginBottom: "1.5rem" }}>Pick a path and go in order. Each step builds on the one before.</p>
+      <div className="grid-2 paths">
+        {paths.map(p => (
+          <div key={p.name} className="card">
+            <span className="badge b-live">{p.badge}</span>
+            <h3>{p.name}</h3>
+            <p>{p.goal}</p>
+            <ol className="path-steps">
+              {p.steps.map(st => (
+                <li key={st.title}>
+                  {st.href.startsWith("http")
+                    ? <a href={st.href}>{st.title}</a>
+                    : <Link href={st.href}>{st.title}</Link>}
+                  <span>{st.what}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+
+      <h2 style={{ margin: "3rem 0 1.5rem" }}>Free samples, notes and labs</h2>
       <div className="grid-2">
         <Link href="/learn/read-azure-cli" className="card">
           <span className="badge b-live">Lesson</span>
