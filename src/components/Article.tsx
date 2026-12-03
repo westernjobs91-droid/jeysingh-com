@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { articles, findArticle } from "@/lib/articles";
+import OnThisPage from "@/components/OnThisPage";
+import Explain from "@/components/Explain";
+import Cmd from "@/components/Cmd";
 
 const SITE = "https://www.jeysingh.com";
 
@@ -78,6 +81,7 @@ export default function Article({ slug, lede, children }: { slug: string; lede: 
     ...articles.filter(x => x.slug !== slug && x.book !== a.book),
   ].slice(0, 3);
   const { out: body, toc } = withAnchors(children);
+  const hasCommands = Children.toArray(children).some(c => isValidElement(c) && (c.type === Explain || c.type === Cmd));
   const ld = [
     {
       "@context": "https://schema.org",
@@ -113,36 +117,40 @@ export default function Article({ slug, lede, children }: { slug: string; lede: 
             By <Link href="/about">Jey Singh</Link> · Updated <time dateTime={a.updated}>{fmt(a.updated)}</time> · {a.minutes} min read
           </p>
         </div>
-        {toc.length >= 4 && (
-          <nav className="onpage" aria-label="On this page">
-            <p>On this page</p>
-            <ol>
-              {toc.map(t => <li key={t.id}><a href={`#${t.id}`}>{t.text}</a></li>)}
-            </ol>
-          </nav>
-        )}
-        {body}
-        {book && (
-          <div className="card" style={{ margin: "3rem 0 0" }}>
-            <span className="badge b-live">From the book</span>
-            <h3>{book.name}</h3>
-            <p>{book.pitch}</p>
-            <div className="btn-row" style={{ marginTop: "1rem" }}>
-              <Link href={`${book.href}#sample`} className="btn btn-primary">Get the free sample</Link>
-              <Link href={book.href} className="btn btn-ghost">See the book</Link>
-            </div>
+        <div className={`article-layout${toc.length >= 4 ? " has-toc" : ""}`}>
+          {toc.length >= 4 && <OnThisPage toc={toc} />}
+          <div className="article-main">
+            {hasCommands && (
+              <p className="cmd-legend">
+                <strong>Reading the commands:</strong> lines that start with <code className="legend-prompt">$</code> are
+                what you type. Dimmed lines are what the computer prints back. <strong>Copy</strong> copies only what
+                you type.
+              </p>
+            )}
+            {body}
+            {book && (
+              <div className="card" style={{ margin: "3rem 0 0" }}>
+                <span className="badge b-live">From the book</span>
+                <h3>{book.name}</h3>
+                <p>{book.pitch}</p>
+                <div className="btn-row" style={{ marginTop: "1rem" }}>
+                  <Link href={`${book.href}#sample`} className="btn btn-primary">Get the free sample</Link>
+                  <Link href={book.href} className="btn btn-ghost">See the book</Link>
+                </div>
+              </div>
+            )}
+            <section className="related">
+              <h2 style={{ marginTop: 0 }}>Read next</h2>
+              <ul>
+                {related.map(r => (
+                  <li key={r.slug} style={{ marginBottom: "0.7rem" }}>
+                    <Link href={`/learn/${r.slug}`}>{r.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </div>
-        )}
-        <section className="related">
-          <h2 style={{ marginTop: 0 }}>Read next</h2>
-          <ul>
-            {related.map(r => (
-              <li key={r.slug} style={{ marginBottom: "0.7rem" }}>
-                <Link href={`/learn/${r.slug}`}>{r.title}</Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+        </div>
       </article>
     </div>
   );
