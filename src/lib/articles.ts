@@ -13,6 +13,13 @@ export type ArticleMeta = {
 
 export const articles: ArticleMeta[] = [
   {
+    slug: "git-practice-drill",
+    title: "Free Git practice drill: split a messy commit",
+    description:
+      "A free hands-on Git drill: a practice repo with a mess, a work ticket and a checker that prints PASS or FAIL. Practise git diff, git add -p and git restore.",
+    topic: "Git", book: "git", published: "2026-12-02", updated: "2026-12-02", minutes: 25,
+  },
+  {
     slug: "git-errors",
     title: "Git error messages and how to fix them",
     description:
