@@ -3,13 +3,11 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "What I am working on now",
-  description: "What Jey Singh is studying, building and writing as of December 2026.",
+  description: "What Jey Singh is writing, building and publishing as of December 2026.",
   alternates: { canonical: "/roadmap" },
 };
 
 const now = [
-  { when: "Studying", title: "Finishing Cloud Development and Operations", text: "Final month at Algonquin College. The program ends in December 2026." },
-  { when: "Studying", title: "Preparing for AZ-104", text: "Working through my own field guide, the practice exams and all 12 labs before I book the exam." },
   { when: "Writing", title: "AZ-305 Field Guide", text: "The Solutions Architect guide is in progress. It comes out when the labs and questions pass the same checks AZ-104 did." },
   { when: "Published", title: "Git / GitHub Study Guide", text: "Out on 16 November 2026: 151 pages, 9 hands-on labs and GH-900 exam prep. Now collecting reader feedback for the first update." },
   { when: "Building", title: "SnapBooks and Hirely", text: "Shipping updates to both products." },

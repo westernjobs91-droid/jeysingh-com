@@ -3,13 +3,13 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Jey Singh is an electrical engineer, technical recruiter and cloud builder finishing Cloud Development and Operations at Algonquin College.",
+  description: "Jey Singh is an electrical engineer, technical recruiter and cloud builder, and the author of the AZ-104 Field Guide and the Git / GitHub Study Guide.",
   alternates: { canonical: "/about" },
 };
 
 const path = [
-  { when: "2026", title: "Cloud Development and Operations, Algonquin College", text: "Ontario College Graduate Certificate, finishing December 2026. Azure architecture, cloud migration, infrastructure as code, DevOps, serverless, security and cloud-native development." },
-  { when: "2026", title: "Author, AZ-104: The Azure Administrator Field Guide", text: "Wrote and published a 264-page study guide with 12 tested labs, while preparing for the exam myself." },
+  { when: "2026", title: "Cloud Development and Operations, Algonquin College", text: "Ontario College Graduate Certificate. Azure architecture, cloud migration, infrastructure as code, DevOps, serverless, security and cloud-native development." },
+  { when: "2026", title: "Author, AZ-104: The Azure Administrator Field Guide", text: "Wrote and published a 264-page study guide with 12 labs, each tested end to end in a live Azure subscription." },
   { when: "2026", title: "Author, Git / GitHub Study Guide", text: "Wrote and published a 151-page guide for beginners and GH-900 candidates, with 9 hands-on labs tested on Windows, macOS and Linux." },
   { when: "2026", title: "Founder, SnapBooks and Hirely", text: "Built and launched two software products on my own: bookkeeping for self-employed Canadians, and a CRM for recruiters." },
   { when: "2023 to now", title: "Founder and Managing Director, Western Jobs", text: "A technical and industrial staffing agency in Mississauga. I screen engineering, IT and cloud candidates the way a hiring manager would." },
@@ -32,8 +32,8 @@ export default function About() {
           it on something real, then write it down in plain language for the next person.
         </p>
         <p>
-          Right now I am finishing a cloud program at Algonquin College, writing the
-          AZ-305 Field Guide, and running the products I have built.
+          Right now I am writing the AZ-305 Field Guide, publishing a free guide every
+          week, and running the products I have built.
         </p>
       </div>
 
@@ -50,13 +50,10 @@ export default function About() {
       </section>
 
       <section className="section" style={{ paddingTop: 0 }} id="credentials">
-        <h2 style={{ marginBottom: "0.6rem" }}>Credentials</h2>
-        <p className="note" style={{ marginBottom: "1.5rem" }}>Earned and in progress are kept separate, so you know exactly where I am.</p>
+        <h2 style={{ marginBottom: "1.5rem" }}>Certificates</h2>
         <div className="grid-2">
           <div className="card"><span className="badge b-live">Earned, July 2026</span><h3>Agentic AI</h3><p>DeepLearning.AI, taught by Andrew Ng. Reflection, tool use, planning and multi-agent collaboration.</p></div>
           <div className="card"><span className="badge b-live">Earned, July 2026</span><h3>Programming for Everybody (Python)</h3><p>University of Michigan, on Coursera.</p></div>
-          <div className="card"><span className="badge b-prog">Next exam</span><h3>AZ-104: Azure Administrator Associate</h3><p>Microsoft. I wrote the AZ-104 Field Guide and its 12 tested labs. Sitting the exam is my next step.</p></div>
-          <div className="card"><span className="badge b-prog">In progress</span><h3>Cloud Development and Operations</h3><p>Algonquin College graduate certificate, finishing December 2026.</p></div>
         </div>
       </section>
 
