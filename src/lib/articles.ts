@@ -59,7 +59,7 @@ export const articles: ArticleMeta[] = [
     title: "GH-900 GitHub Foundations: exam domains and a 4-week study plan (2026)",
     description:
       "The seven GH-900 domains and their weights from Microsoft's January 2026 outline, exam facts, and a week-by-week plan for beginners.",
-    topic: "GH-900", book: "git", published: "2026-11-16", updated: "2026-11-16", minutes: 6,
+    topic: "GH-900", book: "git", published: "2026-11-16", updated: "2026-12-02", minutes: 9,
   },
   {
     slug: "free-az-104-labs",

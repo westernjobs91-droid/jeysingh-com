@@ -1,15 +1,16 @@
 import Link from "next/link";
 import Article, { articleMetadata } from "@/components/Article";
+import Explain from "@/components/Explain";
 
 const slug = "gh-900-study-plan";
 export const metadata = articleMetadata(slug);
 
 const domains = [
   ["Understand Git and GitHub basics", "25 to 30%", "Version control, Git vs GitHub, repos, commits and branches, account types, GitHub Flow, Markdown, GitHub Desktop and Mobile"],
-  ["Work with GitHub repositories", "10 to 15%", "Key files (README, LICENSE, CONTRIBUTING, CODEOWNERS, SECURITY), templates, managing files, Insights"],
+  ["Work with GitHub repositories", "10 to 15%", "Key files (README, LICENSE, CONTRIBUTING, CODEOWNERS, SECURITY), templates and branches, managing files, Insights and dependency insights"],
   ["Collaborate using GitHub", "10 to 15%", "Issues, pull requests, Discussions, templates, notifications, gists, wikis, GitHub Pages"],
-  ["Apply modern development practices", "10 to 15%", "GitHub Actions, Copilot (modes, models and plans), Codespaces, dev containers, github.dev"],
-  ["Manage projects with GitHub", "5 to 10%", "Projects and its layouts, fields, labels, milestones, built-in workflows, saved replies"],
+  ["Apply modern development practices", "10 to 15%", "GitHub Actions, Copilot (code suggestions, agents and Agent Mode, choice of models, Individual vs Business vs Enterprise plans), Codespaces, dev containers, github.dev"],
+  ["Manage projects with GitHub", "5 to 10%", "Projects and its layouts, labels, milestones, workflows, saved replies, assignees, project insights"],
   ["Understand privacy, security, and administration", "10 to 15%", "2FA and passkeys, repository and organization roles, visibility and branch protection, teams, Enterprise Managed Users, organization-wide Copilot policy"],
   ["Explore the GitHub community", "5 to 10%", "Open source and GitHub Sponsors, following and starring, Marketplace, InnerSource, forks, templates and discoverable repos"],
 ];
@@ -27,7 +28,22 @@ export default function Page() {
       slug={slug}
       lede="GitHub Foundations (GH-900) is a beginner exam about Git, GitHub and how teams use it. Here are the seven domains Microsoft tests, the exam facts that matter, and a four-week plan."
     >
-      <h2 style={{ marginTop: 0 }}>Exam facts</h2>
+      <h2 style={{ marginTop: 0 }}>A few words first</h2>
+      <ul>
+        <li><strong>Git:</strong> a free program on your computer that saves snapshots of a project, called <strong>commits</strong>, so you can go back to any of them.</li>
+        <li><strong>GitHub:</strong> a website that stores Git projects online and adds teamwork tools around them. Git works without GitHub; GitHub is built on Git.</li>
+        <li><strong>Repository (repo):</strong> one project tracked by Git: its files plus every commit.</li>
+        <li><strong>Branch:</strong> a separate line of work inside a repo, so you can try something without touching <code>main</code>.</li>
+        <li><strong>Pull request:</strong> a request on GitHub to merge one branch into another, where others can review it first.</li>
+        <li><strong>GitHub Actions:</strong> scripts GitHub runs for you when something happens, like running tests on every push.</li>
+        <li><strong>GitHub Copilot:</strong> GitHub&apos;s AI assistant that suggests and writes code.</li>
+      </ul>
+      <p>
+        Want the picture first? <Link href="/learn/how-git-works">How Git works</Link> shows
+        where a change lives, with one diagram.
+      </p>
+
+      <h2>Exam facts</h2>
       <ul>
         <li><strong>Exam:</strong> GH-900, GitHub Foundations. Booked on Microsoft Learn and delivered by Pearson VUE.</li>
         <li><strong>Time:</strong> 100 minutes. It may include interactive items, not only multiple choice.</li>
@@ -37,7 +53,7 @@ export default function Page() {
       </ul>
       <p className="note">
         Checked against the <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-900">official GH-900 study guide</a>{" "}
-        (skills measured as of January 2026) on 16 November 2026. Microsoft can change the outline, so check it again before you book.
+        (skills measured as of January 2026) on 2 December 2026. Microsoft can change the outline, so check it again before you book.
       </p>
 
       <h2>The seven domains and their weights</h2>
@@ -63,6 +79,75 @@ export default function Page() {
           <p>{t}</p>
         </div>
       ))}
+
+      <h2>Week 1 starter: your first five minutes of Git</h2>
+      <p>
+        Type these in a terminal on your own computer. Each one is explained piece by piece, and
+        the output below each command is what Git 2.43 printed when we ran it. Your commit IDs will
+        be different.
+      </p>
+      <Explain
+        lines={["git init -b main shop-app", "Initialized empty Git repository in /home/you/shop-app/.git/"]}
+        parts={[
+          { code: "git", kind: "tool", says: "The Git program. Every Git command starts with it." },
+          { code: "init", kind: "act", says: "Short for initialize: start tracking a new project. Git makes a hidden .git folder where it keeps every commit." },
+          { code: "-b main", kind: "flag", says: "Name the first branch main. Without it, some Git versions call it master." },
+          { code: "shop-app", kind: "val", says: "The folder to create and track. Leave it out to track the folder you are already in." },
+        ]}
+        say="Git, start a new project in a folder called shop-app, with a branch called main."
+      />
+      <p>Move into the folder with <code>cd shop-app</code>, create a <code>README.md</code> file with any text, then save your first snapshot:</p>
+      <Explain
+        lines={[
+          "git add README.md",
+          'git commit -m "docs: add README"',
+          "[main (root-commit) 950fdeb] docs: add README",
+          " 1 file changed, 1 insertion(+)",
+        ]}
+        parts={[
+          { code: "git add", kind: "act", says: "Put a change in the staging area: the list of changes that go into the next commit." },
+          { code: "README.md", kind: "val", says: "Which file to add." },
+          { code: "git commit", kind: "act", says: "Save everything in the staging area as one snapshot." },
+          { code: "-m", kind: "flag", says: "Short for --message. The text after it says what changed." },
+          { code: "950fdeb", kind: "other", says: "The output: the short ID of your new commit. root-commit means it is the first one." },
+        ]}
+        say="Git, add README.md to the next snapshot, then save it with the note: add README."
+      />
+      <Explain
+        lines={[
+          "git switch -c feature/cart",
+          "Switched to a new branch 'feature/cart'",
+        ]}
+        parts={[
+          { code: "git switch", kind: "act", says: "Move to a branch." },
+          { code: "-c", kind: "flag", says: "Short for --create: make the branch first, then move onto it." },
+          { code: "feature/cart", kind: "val", says: "The new branch name. Make a change here and commit it, the same way as above." },
+        ]}
+        say="Git, start a new branch called feature/cart and put me on it."
+      />
+      <Explain
+        lines={[
+          "git switch main",
+          "git merge feature/cart",
+          "Updating 950fdeb..1ac2aa4",
+          "Fast-forward",
+        ]}
+        parts={[
+          { code: "git switch main", kind: "act", says: "Go back to the main branch." },
+          { code: "git merge", kind: "act", says: "Bring another branch's commits into the branch you are on." },
+          { code: "feature/cart", kind: "val", says: "Which branch to bring in." },
+          { code: "Fast-forward", kind: "other", says: "The output: main had nothing new of its own, so Git just moved main forward to your branch's commit." },
+        ]}
+        say="Git, go back to main and bring in the work from feature/cart."
+      />
+      <p>
+        That is init, add, commit, branch and merge: the core of Domain 1. Then practise on
+        purpose with the <Link href="/learn/git-practice-drill">free Git practice drill</Link>, and
+        learn to undo mistakes with{" "}
+        <Link href="/learn/git-reset-vs-revert-vs-restore">git revert vs reset vs restore</Link>.
+        When Git prints an error you do not understand, look it up in{" "}
+        <Link href="/learn/git-errors">Git error messages and how to fix them</Link>.
+      </p>
 
       <h2>How to study so it sticks</h2>
       <ul>
