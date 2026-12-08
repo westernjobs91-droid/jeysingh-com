@@ -13,6 +13,13 @@ export type ArticleMeta = {
 
 export const articles: ArticleMeta[] = [
   {
+    slug: "azure-skunotavailable-quotaexceeded",
+    title: "Fix Azure SkuNotAvailable and QuotaExceeded",
+    description:
+      "VM will not create? SkuNotAvailable means the size is not offered in that region; QuotaExceeded means your vCPU limit is too low. Find a size that works.",
+    topic: "AZ-104", book: "az104", published: "2026-12-08", updated: "2026-12-08", minutes: 8,
+  },
+  {
     slug: "gh-900-practice-questions",
     title: "GH-900 practice questions: 10 free questions with answers",
     description:
@@ -45,7 +52,7 @@ export const articles: ArticleMeta[] = [
     title: "AZ-104 domain map: free labs and guides",
     description:
       "The five AZ-104 exam domains and their weights, which free labs and guides cover each skill area, and what to study elsewhere. Checked on Microsoft Learn.",
-    topic: "AZ-104", book: "az104", published: "2026-12-02", updated: "2026-12-02", minutes: 6,
+    topic: "AZ-104", book: "az104", published: "2026-12-02", updated: "2026-12-08", minutes: 6,
   },
   {
     slug: "git-errors",

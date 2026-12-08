@@ -32,6 +32,7 @@ const paths = [
       { title: "How to read any Azure CLI command", href: "/learn/read-azure-cli", what: "The one sentence pattern behind every az command." },
       { title: "AZ-104 domain map", href: "/learn/az-104-study-map", what: "What the exam covers, and which lab covers it." },
       { title: "12 free AZ-104 hands-on labs", href: "/learn/free-az-104-labs", what: "Set up a budget alert, then work through the labs." },
+      { title: "Fix SkuNotAvailable and QuotaExceeded", href: "/learn/azure-skunotavailable-quotaexceeded", what: "When a VM will not create: find a size and region that works." },
       { title: "Azure storage redundancy", href: "/learn/azure-storage-redundancy", what: "LRS, ZRS, GRS and GZRS, with a diagram." },
       { title: "AZ-104 practice questions", href: "/learn/az-104-practice-questions", what: "10 workplace scenarios, every answer explained, each linked to a lab. 15 min." },
       { title: "Free sample of the AZ-104 Field Guide", href: az104.sample, what: "22 pages: the command grammar chapter and lab 01." },

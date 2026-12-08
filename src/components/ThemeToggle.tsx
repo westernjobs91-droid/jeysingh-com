@@ -1,18 +1,23 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 // Switches between the dark and light themes and remembers the choice.
 // The inline script in layout.tsx applies the saved theme before first paint.
+// Read the theme from <html data-theme>, and re-render whenever it changes.
+function subscribe(onChange: () => void) {
+  const o = new MutationObserver(onChange);
+  o.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => o.disconnect();
+}
+const current = () => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
+const onServer = () => null;
+
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<"dark" | "light" | null>(null);
-  useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
-  }, []);
+  const theme = useSyncExternalStore(subscribe, current, onServer);
   function flip() {
     const next = theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem("theme", next); } catch {}
-    setTheme(next);
   }
   const label = theme === "light" ? "Switch to dark mode" : "Switch to light mode";
   return (

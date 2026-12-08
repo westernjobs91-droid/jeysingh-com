@@ -36,7 +36,7 @@ const domains: Domain[] = [
     weight: "20 to 25%",
     rows: [
       { area: "ARM templates and Bicep", covered: lab("05", "05-vm-bicep-whatif", "deploy a VM from Bicep, change it, preview with what-if") },
-      { area: "Virtual machines", covered: <>{lab("05", "05-vm-bicep-whatif", "create a VM")}; {lab("06", "06-vm-resize-data-disk", "resize a VM and add a data disk")}</>, gaps: "Availability zones and sets, scale sets, encryption at host, moving a VM" },
+      { area: "Virtual machines", covered: <>{lab("05", "05-vm-bicep-whatif", "create a VM")}; {lab("06", "06-vm-resize-data-disk", "resize a VM and add a data disk")}; <Link href="/learn/azure-skunotavailable-quotaexceeded">Guide: SkuNotAvailable and QuotaExceeded</Link></>, gaps: "Availability zones and sets, scale sets, encryption at host, moving a VM" },
       { area: "Containers", covered: lab("08", "08-acr-aci-container-apps", "Container Registry, Container Instances and Container Apps") },
       { area: "App Service", covered: lab("07", "07-app-service-slots", "zero-downtime release with a deployment slot swap"), gaps: "Certificates and TLS, custom domains, App Service backup" },
     ],
