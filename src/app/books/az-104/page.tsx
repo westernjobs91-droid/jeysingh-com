@@ -115,7 +115,7 @@ export default function Az104() {
       <section className="section" style={{ paddingTop: 0 }} id="buy">
         <h2 style={{ marginBottom: "0.6rem" }}>Get the book</h2>
         <p className="note" style={{ marginBottom: "1.5rem" }}>
-          Pick what you need. The Practice Pack is a separate PDF, and the bundle includes it.
+          Pick what you need. Both Gumroad bundles include the Practice Pack and 300 flashcards.
         </p>
         <div className="stores">
           {az104.stores.map(s => (
@@ -133,6 +133,39 @@ export default function Az104() {
         </div>
         <p className="note" style={{ marginTop: "1.2rem" }}>
           Prices are set by each store. Etsy is in Canadian dollars, the others in US dollars. Gumroad purchases have a 14-day refund.
+        </p>
+      </section>
+
+      <section className="section" style={{ paddingTop: 0 }} id="go-further">
+        <h2 style={{ marginBottom: "0.6rem" }}>Go further</h2>
+        <p className="note" style={{ marginBottom: "1.5rem" }}>
+          The book teaches you to build Azure. These help you fix it when it breaks and explain it in an interview.
+        </p>
+        <div className="grid-3">
+          {az104.extras.map(x => (
+            <a key={x.href} href={x.href} className="card">
+              <Image src={x.image} alt={`${x.name} cover`} width={1200} height={960} style={{ width: "100%", height: "auto", borderRadius: 10 }} />
+              <h3>{x.name} <span className="price" style={{ fontSize: "0.95rem", marginLeft: "0.4rem" }}>{x.price}</span></h3>
+              <p>{x.what}</p>
+              <span className="foot">See it on Gumroad</span>
+            </a>
+          ))}
+        </div>
+        <div className="store" style={{ marginTop: "1rem" }}>
+          <div>
+            <h3>{az104.addon.name}</h3>
+            <p>{az104.addon.what}</p>
+          </div>
+          <div className="buy">
+            <span className="price">{az104.addon.price}</span>
+            <a href={az104.addon.href} className="btn btn-ghost">Buy on Gumroad</a>
+          </div>
+        </div>
+        <div className="btn-row" style={{ marginTop: "1.4rem" }}>
+          <a href={az104.freeFlashcards} className="btn btn-primary">Free: 30 AZ-104 flashcards</a>
+        </div>
+        <p className="note" style={{ marginTop: "0.8rem" }}>
+          Study offline in your browser, in Anki or on paper. Free, or pay what you want.
         </p>
       </section>
 

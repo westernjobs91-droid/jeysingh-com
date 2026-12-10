@@ -16,12 +16,19 @@ export const az104 = {
     "https://github.com/azureawscert-a11y/az104-field-labs/blob/main/sample/AZ-104-Field-Guide-FREE-SAMPLE.pdf",
   stores: [
     {
+      name: "Job-Ready Bundle",
+      where: "Gumroad",
+      price: "US$49",
+      what: "Book, lab scripts, Practice Pack, 8 Break-Fix Labs, the Recruiter Interview Kit and 300 flashcards",
+      href: "https://jeysingh.gumroad.com/l/az104-job-ready-bundle",
+      primary: true,
+    },
+    {
       name: "Complete bundle",
       where: "Gumroad",
       price: "US$29",
-      what: "Book, lab scripts and the 151-question Practice Pack",
+      what: "Book, lab scripts, the 151-question Practice Pack and 300 flashcards",
       href: "https://jeysingh.gumroad.com/l/az104-complete-bundle",
-      primary: true,
     },
     {
       name: "Field Guide and labs",
@@ -34,7 +41,7 @@ export const az104 = {
       name: "Practice Pack",
       where: "Gumroad",
       price: "US$15",
-      what: "151 more original questions, a third practice exam and two case studies",
+      what: "151 more original questions, a third practice exam and two case studies, plus 300 flashcards",
       href: "https://jeysingh.gumroad.com/l/az104-practice-pack",
     },
     {
@@ -52,6 +59,36 @@ export const az104 = {
       href: "https://leanpub.com/az104-field-guide",
     },
   ],
+  extras: [
+    {
+      name: "Break-Fix Labs",
+      price: "US$19",
+      what: "8 broken Azure environments, built in your own subscription. Real tickets, a clock and a grader that checks your fix.",
+      href: "https://jeysingh.gumroad.com/l/az104-break-fix-labs",
+      image: "/books/extras/az104-break-fix-labs.jpg",
+    },
+    {
+      name: "Recruiter Interview Kit",
+      price: "US$15",
+      what: "50 Azure admin interview questions with weak, OK and strong answers, scored the way a recruiter scores them.",
+      href: "https://jeysingh.gumroad.com/l/az104-interview-kit",
+      image: "/books/extras/az104-interview-kit.jpg",
+    },
+    {
+      name: "Job-Ready Bundle",
+      price: "US$49",
+      what: "Everything: the book, 20 labs, 307 practice questions, 300 flashcards and the Interview Kit.",
+      href: "https://jeysingh.gumroad.com/l/az104-job-ready-bundle",
+      image: "/books/extras/az104-job-ready-bundle.jpg",
+    },
+  ],
+  addon: {
+    name: "Job-Ready Add-on",
+    price: "US$29",
+    what: "Already own the book? Get the Break-Fix Labs, the Interview Kit and 300 flashcards.",
+    href: "https://jeysingh.gumroad.com/l/az104-job-ready-addon",
+  },
+  freeFlashcards: "https://jeysingh.gumroad.com/l/az104-flashcards-free",
 };
 
 export const gitBook = {

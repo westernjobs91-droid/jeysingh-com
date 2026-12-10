@@ -36,6 +36,7 @@ const paths = [
       { title: "Azure storage redundancy", href: "/learn/azure-storage-redundancy", what: "LRS, ZRS, GRS and GZRS, with a diagram." },
       { title: "AZ-104 practice questions", href: "/learn/az-104-practice-questions", what: "10 workplace scenarios, every answer explained, each linked to a lab. 15 min." },
       { title: "Free sample of the AZ-104 Field Guide", href: az104.sample, what: "22 pages: the command grammar chapter and lab 01." },
+      { title: "30 free AZ-104 flashcards", href: az104.freeFlashcards, what: "Exam traps and memory hooks. Study offline in your browser, in Anki or on paper." },
     ],
   },
 ];
