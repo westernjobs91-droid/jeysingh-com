@@ -13,6 +13,13 @@ export type ArticleMeta = {
 
 export const articles: ArticleMeta[] = [
   {
+    slug: "azure-administrator-interview-questions",
+    title: "Azure administrator interview questions a recruiter actually asks",
+    description:
+      "8 Azure admin interview questions with weak, OK and strong answers, written by a recruiter: RBAC, SAS, storage tiers, NSGs, load balancers, monitoring and backup.",
+    topic: "Careers", book: "az104", published: "2026-12-09", updated: "2026-12-09", minutes: 12,
+  },
+  {
     slug: "azure-skunotavailable-quotaexceeded",
     title: "Fix Azure SkuNotAvailable and QuotaExceeded",
     description:
