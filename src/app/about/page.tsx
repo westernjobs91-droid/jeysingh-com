@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const path = [
-  { when: "2026", title: "Cloud Development and Operations, Algonquin College", text: "Ontario College Graduate Certificate. Azure architecture, cloud migration, infrastructure as code, DevOps, serverless, security and cloud-native development." },
+  { when: "2026", title: "Cloud Development and Operations, Algonquin College", text: "Completed the Ontario College Graduate Certificate. Azure architecture, cloud migration, infrastructure as code, DevOps, serverless, security and cloud-native development." },
   { when: "2026", title: "Author, AZ-104: The Azure Administrator Field Guide", text: "Wrote and published a 264-page study guide with 12 labs, each tested end to end in a live Azure subscription." },
   { when: "2026", title: "Author, Git / GitHub Study Guide", text: "Wrote and published a 151-page guide for beginners and GH-900 candidates, with 9 hands-on labs tested on Windows, macOS and Linux." },
   { when: "2026", title: "Founder, SnapBooks and Hirely", text: "Built and launched two software products on my own: bookkeeping for self-employed Canadians, and a CRM for recruiters." },
@@ -63,6 +63,7 @@ export default function About() {
       <section className="section" style={{ paddingTop: 0 }} id="credentials">
         <h2 style={{ marginBottom: "1.5rem" }}>Certificates</h2>
         <div className="grid-2">
+          <div className="card"><span className="badge b-live">Completed, December 2026</span><h3>Cloud Development and Operations</h3><p>Algonquin College. Ontario College Graduate Certificate.</p></div>
           <div className="card"><span className="badge b-live">Earned, July 2026</span><h3>Agentic AI</h3><p>DeepLearning.AI, taught by Andrew Ng. Reflection, tool use, planning and multi-agent collaboration.</p></div>
           <div className="card"><span className="badge b-live">Earned, July 2026</span><h3>Programming for Everybody (Python)</h3><p>University of Michigan, on Coursera.</p></div>
         </div>

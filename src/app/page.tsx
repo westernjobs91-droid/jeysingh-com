@@ -59,7 +59,7 @@ export default function Home() {
       <div className="wrap">
         <div className="facts">
           <div><strong>Author</strong><span>AZ-104 Field Guide (264 pages) and Git / GitHub Study Guide (151 pages)</span></div>
-          <div><strong>Cloud Development and Operations</strong><span>Ontario College Graduate Certificate, Algonquin College</span></div>
+          <div><strong>Cloud Development and Operations</strong><span>Ontario College Graduate Certificate, Algonquin College (2026)</span></div>
           <div><strong>Electrical and Electronics Engineer</strong><span>B.Eng, plus Wireless Telecommunications at Humber College</span></div>
           <div><strong>Founder</strong><span>Western Jobs, SnapBooks and Hirely</span></div>
         </div>
