@@ -13,6 +13,13 @@ export type ArticleMeta = {
 
 export const articles: ArticleMeta[] = [
   {
+    slug: "git-fetch-vs-git-pull",
+    title: "git fetch vs git pull: what each one does",
+    description:
+      "git fetch downloads new commits and changes nothing. git pull fetches, then merges or rebases into your branch. Real output, and why fetched branches hide.",
+    topic: "Git", book: "git", published: "2026-12-15", updated: "2026-12-15", minutes: 8,
+  },
+  {
     slug: "azure-administrator-interview-questions",
     title: "Azure administrator interview questions a recruiter actually asks",
     description:

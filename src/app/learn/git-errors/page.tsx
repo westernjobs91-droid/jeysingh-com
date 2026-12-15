@@ -20,6 +20,7 @@ export default function Page() {
         <li><a href="#conflict"><code>Pulling is not possible because you have unmerged files</code></a><br />A merge is half done.</li>
         <li><a href="#rebase"><code>interactive rebase in progress</code></a><br />A rebase stopped halfway.</li>
         <li><Link href="/learn/git-push-rejected-fetch-first"><code>! [rejected] main -&gt; main (fetch first)</code></Link><br />GitHub has commits you don&apos;t. Full guide.</li>
+        <li><Link href="/learn/git-fetch-vs-git-pull"><code>fatal: Need to specify how to reconcile divergent branches.</code></Link><br />Plain git pull stops when you and GitHub both have new commits. Full guide.</li>
         <li><Link href="/learn/git-permission-denied-publickey"><code>Permission denied (publickey)</code></Link><br />GitHub can&apos;t tell who you are over SSH. Full guide.</li>
         <li><Link href="/learn/git-permission-denied-403"><code>Permission to OWNER/REPO.git denied (403)</code></Link><br />Wrong account, or no write access. Full guide.</li>
         <li><Link href="/learn/git-head-detached"><code>HEAD detached at abc1234</code></Link><br />You are on a commit, not a branch. Full guide.</li>

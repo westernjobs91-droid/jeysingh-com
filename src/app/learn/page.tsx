@@ -17,6 +17,7 @@ const paths = [
     steps: [
       { title: "How Git works", href: "/learn/how-git-works", what: "The three places a change lives, commits, branches and HEAD. 8 min." },
       { title: "Free Git practice drill", href: "/learn/git-practice-drill", what: "Do it with your own hands, with a PASS or FAIL checker. 30 min." },
+      { title: "git fetch vs git pull", href: "/learn/git-fetch-vs-git-pull", what: "Get your team's work safely: look first, then take it. 8 min." },
       { title: "Git error messages and how to fix them", href: "/learn/git-errors", what: "Keep this open while you work." },
       { title: "git revert vs reset vs restore", href: "/learn/git-reset-vs-revert-vs-restore", what: "Undo anything, safely." },
       { title: "Three more drills", href: "https://github.com/azureawscert-a11y/git-github-labs", what: "Conflicts, cleaning up commits, the wrong branch." },
