@@ -6,6 +6,13 @@ export const site = {
   labsRepo: "https://github.com/azureawscert-a11y/az104-field-labs",
 };
 
+// Kit (email list) form for the 30 free AZ-104 flashcards. Double opt-in: the confirm click downloads the zip.
+export const kit = {
+  formId: "10340504",
+  action: "https://app.kit.com/forms/10340504/subscriptions",
+  gumroad: "https://jeysingh.gumroad.com/l/az104-flashcards-free",
+};
+
 export const az104 = {
   title: "AZ-104: The Azure Administrator Field Guide",
   series: "Exam to Work",

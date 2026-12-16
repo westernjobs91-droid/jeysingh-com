@@ -6,10 +6,10 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://app.kit.com",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  "form-action 'self' https://app.kit.com",
   "frame-ancestors 'none'",
   "upgrade-insecure-requests",
 ].join("; ");
@@ -39,6 +39,7 @@ const nextConfig: NextConfig = {
       { source: "/az104", destination: "/books/az-104", permanent: false },
       { source: "/az-104", destination: "/books/az-104", permanent: false },
       { source: "/git", destination: "/books/git", permanent: false },
+      { source: "/flashcards", destination: "/free-az-104-flashcards", permanent: false },
       { source: "/github", destination: "/books/git", permanent: false },
       { source: "/certifications", destination: "/about#credentials", permanent: true },
     ];

@@ -14,7 +14,7 @@ export default function Privacy() {
       <div className="page-head">
         <h1>Privacy</h1>
         <p className="lede">Short version: this site has no ads, no tracking cookies and no accounts. Here is everything it does collect, and why.</p>
-        <p className="note">Last updated 3 December 2026.</p>
+        <p className="note">Last updated 16 December 2026.</p>
       </div>
 
       <h2 style={{ marginTop: 0 }}>Visitor statistics</h2>
@@ -42,6 +42,15 @@ export default function Privacy() {
         and to fix a guide when you report a mistake. I do not add you to any list.
       </p>
 
+      <h2 id="email-list">The free flashcards email list</h2>
+      <p>
+        If you ask for the free AZ-104 flashcards, your email address goes to Kit, the email service I use.
+        Kit sends you one email to confirm the address, then the download. After that I may send an
+        occasional email with AZ-104 tips and news about my books. Every email has a one-click unsubscribe
+        link. I only use your address for these emails, and I never sell or share it. Kit stores it under
+        its own privacy policy and records basic details such as whether an email was opened.
+      </p>
+
       <h2>Buying a book</h2>
       <p>
         Books are sold through Gumroad and Leanpub. They handle payment and send me only what they
@@ -58,8 +67,7 @@ export default function Privacy() {
       <p>
         You can ask what I hold about you, or ask me to delete it, at any time:{" "}
         <a href={`mailto:${site.email}?subject=${encodeURIComponent("Privacy request")}`}>{site.email}</a>.
-        I am based in Ontario, Canada. If I ever start an email newsletter, this page will say
-        exactly what it collects before anyone signs up.
+        I am based in Ontario, Canada.
       </p>
       <p><Link href="/">Back to the home page</Link></p>
     </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import KitSignup from "@/components/KitSignup";
 import { az104, site } from "@/lib/site";
 import BookJsonLd from "@/components/BookJsonLd";
 import BookGuides from "@/components/BookGuides";
@@ -161,12 +162,13 @@ export default function Az104() {
             <a href={az104.addon.href} className="btn btn-ghost">Buy on Gumroad</a>
           </div>
         </div>
-        <div className="btn-row" style={{ marginTop: "1.4rem" }}>
-          <a href={az104.freeFlashcards} className="btn btn-primary">Free: 30 AZ-104 flashcards</a>
+        <div className="callout" style={{ marginTop: "1.6rem", maxWidth: "none" }}>
+          <p style={{ marginTop: 0 }}>
+            <strong>Free: 30 AZ-104 flashcards.</strong> Study offline in your browser, in Anki or on paper.
+            Enter your email and they arrive in a minute.
+          </p>
+          <KitSignup compact />
         </div>
-        <p className="note" style={{ marginTop: "0.8rem" }}>
-          Study offline in your browser, in Anki or on paper. Free, or pay what you want.
-        </p>
       </section>
 
       <BookGuides book="az104" />

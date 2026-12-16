@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { articles, findArticle } from "@/lib/articles";
-import { site, az104 } from "@/lib/site";
+import { site } from "@/lib/site";
+import KitSignup from "@/components/KitSignup";
 import OnThisPage from "@/components/OnThisPage";
 import Explain from "@/components/Explain";
 import Cmd from "@/components/Cmd";
@@ -135,10 +136,11 @@ export default function Article({ slug, lede, children }: { slug: string; lede: 
                   <strong>Free: 30 AZ-104 flashcards.</strong> Exam traps, decisions and memory hooks from the
                   Field Guide. Study offline in your browser, in Anki or on paper. Free, or pay what you want.
                 </p>
-                <div className="btn-row" style={{ marginTop: "0.8rem" }}>
-                  <a href={az104.freeFlashcards} className="btn btn-primary">Get the free flashcards</a>
-                  <Link href="/books/az-104#go-further" className="btn btn-ghost">Break-Fix Labs and Interview Kit</Link>
-                </div>
+                <KitSignup button="Get the free flashcards" compact />
+                <p className="note" style={{ marginTop: "0.6rem" }}>
+                  Want to practise fixing broken Azure? See the{" "}
+                  <Link href="/books/az-104#go-further">Break-Fix Labs and Interview Kit</Link>.
+                </p>
               </div>
             )}
             {book && (
