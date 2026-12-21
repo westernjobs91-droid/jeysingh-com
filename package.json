@@ -9,12 +9,12 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
-    "@fontsource-variable/hanken-grotesk": "^5.3.0",
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@vercel/analytics": "^2.0.1",
     "gray-matter": "^4.0.3",
-    "next": "16.4.6",
+    "next": "16.5.3",
     "next-mdx-remote": "^6.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -25,7 +25,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
