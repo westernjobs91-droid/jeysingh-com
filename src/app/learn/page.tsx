@@ -32,6 +32,7 @@ const paths = [
     steps: [
       { title: "How to read any Azure CLI command", href: "/learn/read-azure-cli", what: "The one sentence pattern behind every az command." },
       { title: "AZ-104 domain map", href: "/learn/az-104-study-map", what: "What the exam covers, and which lab covers it." },
+      { title: "AZ-104 study plan", href: "/learn/az-104-study-plan", what: "Six weeks, one domain at a time, with a lab and a self-check each week. 9 min." },
       { title: "12 free AZ-104 hands-on labs", href: "/learn/free-az-104-labs", what: "Set up a budget alert, then work through the labs." },
       { title: "Fix SkuNotAvailable and QuotaExceeded", href: "/learn/azure-skunotavailable-quotaexceeded", what: "When a VM will not create: find a size and region that works." },
       { title: "Azure storage redundancy", href: "/learn/azure-storage-redundancy", what: "LRS, ZRS, GRS and GZRS, with a diagram." },

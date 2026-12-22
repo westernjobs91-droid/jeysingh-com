@@ -13,6 +13,13 @@ export type ArticleMeta = {
 
 export const articles: ArticleMeta[] = [
   {
+    slug: "az-104-study-plan",
+    title: "AZ-104 study plan 2026: a 6-week plan",
+    description:
+      "A six-week AZ-104 study plan: what to learn each week, which free lab to do, how to check yourself, what to skip and what it costs in Azure.",
+    topic: "AZ-104", book: "az104", published: "2026-12-22", updated: "2026-12-22", minutes: 9,
+  },
+  {
     slug: "git-fetch-vs-git-pull",
     title: "git fetch vs git pull: what each one does",
     description:
@@ -66,7 +73,7 @@ export const articles: ArticleMeta[] = [
     title: "AZ-104 domain map: free labs and guides",
     description:
       "The five AZ-104 exam domains and their weights, which free labs and guides cover each skill area, and what to study elsewhere. Checked on Microsoft Learn.",
-    topic: "AZ-104", book: "az104", published: "2026-12-02", updated: "2026-12-08", minutes: 6,
+    topic: "AZ-104", book: "az104", published: "2026-12-02", updated: "2026-12-22", minutes: 6,
   },
   {
     slug: "git-errors",

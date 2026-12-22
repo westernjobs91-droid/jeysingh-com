@@ -104,6 +104,9 @@ export default function Page() {
       ))}
 
       <h2>Where to start</h2>
+      <p>
+        Want it week by week? Follow the <Link href="/learn/az-104-study-plan">six-week AZ-104 study plan</Link>.
+      </p>
       <ol>
         <li>Learn to read commands first: <Link href="/learn/read-azure-cli">How to read any Azure CLI command</Link>. Every lab uses them.</li>
         <li>Set up a budget alert and pick a region with the labs&apos; setup scripts, as described in <Link href="/learn/free-az-104-labs">12 free AZ-104 hands-on labs</Link>.</li>
