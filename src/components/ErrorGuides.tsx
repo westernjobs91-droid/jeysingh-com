@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 const guides = [
+  { slug: "git-not-a-git-repository", error: "fatal: not a git repository", means: "Your terminal is in the wrong folder." },
   { slug: "git-push-rejected-fetch-first", error: "! [rejected] main -> main (fetch first)", means: "git push rejected because GitHub has commits you don't." },
   { slug: "git-permission-denied-publickey", error: "Permission denied (publickey)", means: "GitHub can't tell who you are over SSH." },
   { slug: "git-permission-denied-403", error: "Permission to OWNER/REPO.git denied (403)", means: "git push permission denied: signed in as the wrong account, or no write access." },

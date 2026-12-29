@@ -16,6 +16,7 @@ const paths = [
     goal: "From your first commit to fixing real errors and working like a team.",
     steps: [
       { title: "How Git works", href: "/learn/how-git-works", what: "The three places a change lives, commits, branches and HEAD. 8 min." },
+      { title: "Fix \"not a git repository\"", href: "/learn/git-not-a-git-repository", what: "The first error everyone hits: you are in the wrong folder. 6 min." },
       { title: "Free Git practice drill", href: "/learn/git-practice-drill", what: "Do it with your own hands, with a PASS or FAIL checker. 30 min." },
       { title: "git fetch vs git pull", href: "/learn/git-fetch-vs-git-pull", what: "Get your team's work safely: look first, then take it. 8 min." },
       { title: "Git error messages and how to fix them", href: "/learn/git-errors", what: "Keep this open while you work." },

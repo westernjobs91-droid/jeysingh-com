@@ -14,7 +14,7 @@ export default function Page() {
     >
       <h2 style={{ marginTop: 0 }}>Find your error</h2>
       <ul className="errlist">
-        <li><a href="#not-a-repo"><code>fatal: not a git repository</code></a><br />You are in the wrong folder.</li>
+        <li><Link href="/learn/git-not-a-git-repository"><code>fatal: not a git repository</code></Link><br />You are in the wrong folder. Full guide.</li>
         <li><a href="#overwritten"><code>Your local changes to the following files would be overwritten</code></a><br />Switching branches would lose unsaved work.</li>
         <li><a href="#conflict"><code>CONFLICT (content): Merge conflict in</code></a><br />Two branches changed the same lines.</li>
         <li><a href="#conflict"><code>Pulling is not possible because you have unmerged files</code></a><br />A merge is half done.</li>
@@ -59,6 +59,7 @@ export default function Page() {
         say="Terminal, take me to my shop-app folder."
       />
       <p>Run <code>git status</code> again. If it works, you are in the repo. If you never ran <code>git init</code> or <code>git clone</code> for this project, it is not a repo yet.</p>
+      <p>Full guide, with the four usual causes: <Link href="/learn/git-not-a-git-repository">Fix &ldquo;fatal: not a git repository&rdquo;</Link>.</p>
 
       <h2 id="overwritten">Your local changes would be overwritten</h2>
       <Cmd lines={[

@@ -13,6 +13,13 @@ export type ArticleMeta = {
 
 export const articles: ArticleMeta[] = [
   {
+    slug: "git-not-a-git-repository",
+    title: "fatal: not a git repository: how to fix it",
+    description:
+      "fatal: not a git repository means your terminal is in the wrong folder. Find where you are, look for .git and cd into your repo. Real output for each step.",
+    topic: "Git", book: "git", published: "2026-12-29", updated: "2026-12-29", minutes: 6,
+  },
+  {
     slug: "az-104-study-plan",
     title: "AZ-104 study plan 2026: a 6-week plan",
     description:
